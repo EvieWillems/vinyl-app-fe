@@ -1,18 +1,18 @@
-import { Tabs } from 'expo-router';
+import { Tabs } from "expo-router";
 
 export default function TabLayout() {
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: 'blue' }}>
+    <Tabs screenOptions={{ tabBarActiveTintColor: "blue" }}>
       <Tabs.Screen
-        name="myCollectionPage"
+        name="index"
         options={{
-          title: 'My Collection',
+          title: "My Collection",
         }}
       />
       <Tabs.Screen
         name="scannerPage"
         options={{
-          title: 'Scan Record',
+          title: "Scan Record",
         }}
       />
     </Tabs>
