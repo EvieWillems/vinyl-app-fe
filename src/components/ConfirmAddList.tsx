@@ -1,5 +1,13 @@
 import useConfirmAddList from "@/hooks/useConfirmAddList";
-import { Dimensions, SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
+import { RecordItem } from "@/types/types";
+import {
+    Dimensions,
+    SafeAreaView,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 
 const { height } = Dimensions.get("screen");
 
@@ -18,14 +26,13 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
           <View>
             <Text>testtesttest</Text>
           </View>
-          {listState.content.map((c) => (
+          {listState.content.records.map((c: RecordItem) => (
             <View>
-              <Text>{c}</Text>
+              <Text>{c.title}</Text>
             </View>
           ))}
         </ScrollView>
       </SafeAreaView>
-      //   <Text>navigation success</Text>
     );
   }
 }

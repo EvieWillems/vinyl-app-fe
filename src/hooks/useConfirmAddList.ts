@@ -1,3 +1,6 @@
+import { ApiError } from "@/client/client";
+import getRecordsFromBarcode from "@/client/getRecordsFromBarcode";
+import { RecordItem } from "@/types/types";
 import { useEffect, useState } from "react";
 
 const dummyStatus: string = "ok";
@@ -6,7 +9,7 @@ const dummyList = ["a", "a", "a", "a", "a"];
 type ListStatus =
   | { status: "loading" }
   | { status: "error"; message: string }
-  | { status: "success"; content: string[] };
+  | { status: "success"; content: { records: RecordItem[] } };
 
 export default function useConfirmAddList(barcode: string) {
   const [confirmListState, setConfirmListState] = useState<ListStatus>({
@@ -15,20 +18,19 @@ export default function useConfirmAddList(barcode: string) {
 
   useEffect(() => {
     const loadRecordList = async (barcode: string) => {
-      if (dummyStatus === "ok") {
+      try {
+        const recordResult = await getRecordsFromBarcode(barcode);
         setConfirmListState({
           status: "success",
-          content: dummyList,
+          content: recordResult,
         });
-      } else if (dummyStatus === "error") {
-        setConfirmListState({
-          status: "error",
-          message: "failed to load records",
-        });
-      } else {
-        setConfirmListState({
-          status: "loading",
-        });
+      } catch (err) {
+        if (err instanceof ApiError) {
+          setConfirmListState({
+            status: "error",
+            message: err.message,
+          });
+        }
       }
     };
     loadRecordList(barcode);
