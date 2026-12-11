@@ -1,14 +1,14 @@
 import {
-    BarcodeType,
-    CameraType,
-    CameraView,
-    useCameraPermissions,
+  BarcodeType,
+  CameraType,
+  CameraView,
+  useCameraPermissions,
 } from "expo-camera";
 import { useState } from "react";
 import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function Scanner(props: {
-  stateHandler: (data: string) => void;
+  stateHandler: (data: string | undefined) => void;
   code: undefined | string;
 }) {
   const [facing, setFacing] = useState<CameraType>("back");

@@ -10,7 +10,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="scannerPage"
+        name="scannerTab"
         options={{
           title: "Scan Record",
         }}
