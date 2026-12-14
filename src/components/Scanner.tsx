@@ -52,13 +52,18 @@ export default function Scanner(props: {
     "upc_a",
   ];
 
+  let hasScanned: Boolean = false;
+
   return (
     <View style={styles.container}>
       <CameraView
         style={styles.camera}
         barcodeScannerSettings={{ barcodeTypes: permissibleBarcodes }}
         onBarcodeScanned={({ data }) => {
-          stateHandler(data);
+          if (hasScanned !== true) {
+            hasScanned = true;
+            stateHandler(data);
+          }
         }}
         facing={facing}
       />
