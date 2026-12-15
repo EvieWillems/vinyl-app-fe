@@ -17,6 +17,9 @@ export default function useConfirmAddList(barcode: string) {
     const loadRecordList = async (barcode: string) => {
       try {
         const recordResult = await getRecordsFromBarcode(barcode);
+        if (recordResult.records.length === 0) {
+          throw new ApiError("no records matching that barcode", 404);
+        }
         setConfirmListState({
           status: "success",
           content: recordResult,

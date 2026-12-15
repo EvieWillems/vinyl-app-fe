@@ -1,6 +1,13 @@
 import useConfirmAddList from "@/hooks/useConfirmAddList";
 import { RecordItem } from "@/types/types";
-import { Dimensions, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+    ActivityIndicator,
+    Dimensions,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 
 const { height } = Dimensions.get("screen");
 
@@ -21,6 +28,20 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
           </View>
         ))}
       </ScrollView>
+    );
+  } else if (listState.status === "error") {
+    console.log(listState.message);
+    return (
+      <View>
+        <Text>404: Unable to find records</Text>
+      </View>
+    );
+  } else if (listState.status === "loading") {
+    return (
+      <View>
+        <ActivityIndicator />
+        <Text>Loading records...</Text>
+      </View>
     );
   }
 }
