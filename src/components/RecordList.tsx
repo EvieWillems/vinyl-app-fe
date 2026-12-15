@@ -6,9 +6,13 @@ const { height } = Dimensions.get("screen");
 
 export default function RecordList(props: { userId: string | undefined }) {
   if (props.userId === undefined) {
-    throw new Error("Not a vaild user ID");
+    return <Text>User is not logged in</Text>;
   }
   const recordListState = useRecordList(props.userId);
+
+  if (recordListState.status === "loading") {
+    return <Text>Loading Records</Text>;
+  }
 
   if (recordListState.status === "success") {
     return (
@@ -20,6 +24,9 @@ export default function RecordList(props: { userId: string | undefined }) {
         ))}
       </ScrollView>
     );
+  }
+  if (recordListState.status === "error") {
+    return <Text>{recordListState.message}</Text>;
   }
 }
 
