@@ -1,11 +1,24 @@
 import Scanner from "@/components/Scanner";
 import { useScannerContext } from "@/contexts/ScannerContext";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 export type BarcodeState = undefined | string;
 
 export default function Tab() {
+  const [isFocused, setIsFocused] = useState(false)
+  
+  useFocusEffect(
+    useCallback(() => {
+      setIsFocused(true);
+
+      return () => {
+        setIsFocused(false)
+      }
+    }, [])
+  )
+
   const { barcodeState, setBarcodeState } = useScannerContext();
 
   const stateHandler = (barcode: string) => {
@@ -16,9 +29,11 @@ export default function Tab() {
   };
 
   return (
-    <View style={styles.container}>
-      <Scanner stateHandler={stateHandler} code={barcodeState} />
-    </View>
+    isFocused && (
+      <View style={styles.container}>
+        <Scanner stateHandler={stateHandler} code={barcodeState} />
+      </View>
+    )
   );
 }
 
