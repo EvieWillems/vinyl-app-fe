@@ -1,6 +1,9 @@
 export interface RecordItem {
   id: number;
   title: string;
+  artist: string;
+  year: string;
+  cover_image:string;
 }
 
 export interface User {
