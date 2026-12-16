@@ -40,16 +40,7 @@ describe("Scanner", () => {
         expect(screen.getByText("Flip Camera")).toBeTruthy();
     });
 
-    test("camera flips from back to front", async () => {
-
-        await render(<Scanner stateHandler={jest.fn()} code={undefined}/>);
-
-        expect(screen.getByText("back")).toBeTruthy();
-        await fireEvent.press(screen.getByText("Flip Camera"));
-        expect(screen.getByText("front")).toBeTruthy();
-    });
-
-    test("camera flips from front to back", async () => {
+    test("camera flips from between back and front", async () => {
 
         await render(<Scanner stateHandler={jest.fn()} code={undefined}/>);
         
