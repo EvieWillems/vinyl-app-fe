@@ -9,33 +9,50 @@ import { UserContext, type UserState } from "@/contexts/loginContext";
 import { useEffect, useState, type ReactNode } from "react";
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [userState, setUserState] = useState<UserState>(() =>
-    readToken() ? { status: "loading" } : { status: "anonymous" },
-  );
+  const [userState, setUserState] = useState<UserState>({ status: "loading" });
   useEffect(() => {
-    const token = readToken();
-    if (!token) return;
+    const restoreSession = async () => {
+      const token = await readToken();
+      if (!token) {
+        setUserState({ status: "anonymous" });
+        return;
+      }
 
-    try {
-      const user = decodeToken(token);
-      setUserState({ status: "success", user: { id: Number(user) } });
-    } catch (err) {
-      clearToken();
-      setUserState({ status: "error", message: "User not logged in" });
-    }
+      try {
+        const user = decodeToken(token);
+        setUserState({ status: "success", user: { id: Number(user) } });
+      } catch (err) {
+        clearToken();
+        setUserState({ status: "error", message: "User not logged in" });
+      }
+    };
+    restoreSession();
   }, []);
   const userLogin = async (email: string, password: string) => {
     const response = await postUserLogin(email, password);
+    console.log(response);
 
     const token = response.token;
     const userId = decodeToken(token);
+    console.log(userId);
 
     writeToken(token);
     setUserState({ status: "success", user: { id: Number(userId) } });
+    console.log(userState);
+    console.log(await readToken());
+  };
+
+  const userRegister = async (
+    name: string,
+    email: string,
+    password: string,
+  ) => {
+    const response = await postUserRegister(name, email, password);
   };
   const logOut = async () => {
     clearToken();
     setUserState({ status: "anonymous" });
+    console.log(await readToken());
   };
 
   return (

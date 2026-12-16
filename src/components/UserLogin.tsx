@@ -1,6 +1,6 @@
 import { useLogin } from "@/hooks/useLogin";
 import { Controller, useForm } from "react-hook-form";
-import { Pressable, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 
 type FormData = {
   email: string;
@@ -8,7 +8,7 @@ type FormData = {
 };
 
 export default function UserLogin() {
-  const { userLogin } = useLogin();
+  const { userLogin, userState, logOut } = useLogin();
 
   const {
     control,
@@ -16,8 +16,8 @@ export default function UserLogin() {
     formState: { errors },
   } = useForm<FormData>({
     defaultValues: {
-      email: "email",
-      password: "password",
+      email: "",
+      password: "",
     },
   });
 
@@ -25,6 +25,22 @@ export default function UserLogin() {
     console.log(data);
     userLogin(data.email, data.password);
   };
+
+  const logout = () => {
+    logOut();
+    console.log(userState);
+  };
+
+  if (userState.status === "success") {
+    return (
+      <View>
+        <Text>Already Logged In</Text>
+        <Pressable onPress={logout}>
+          <Text>Logout</Text>
+        </Pressable>
+      </View>
+    );
+  }
 
   return (
     <View>
@@ -56,13 +72,15 @@ export default function UserLogin() {
         )}
       />
 
-      <Pressable
-        onPress={handleSubmit((data) => {
-          onLogin;
-        })}
-      >
-        <Text>login</Text>
+      <Pressable onPress={() => handleSubmit(onLogin)()}>
+        <Text>Login</Text>
       </Pressable>
     </View>
   );
 }
+
+// <Pressable onPress={() => handleSubmit(onLogin)}>
+//   <Text>Login</Text>
+// </Pressable>
+
+// <Button title="Login" onPress={() => handleSubmit(onLogin)()} />
