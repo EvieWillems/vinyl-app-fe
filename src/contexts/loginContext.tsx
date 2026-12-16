@@ -11,6 +11,11 @@ export interface userContextValue {
   userState: UserState;
   userLogin: (email: string, password: string) => Promise<void>;
   logOut: () => Promise<void>;
+  userRegister: (
+    name: string,
+    email: string,
+    password: string,
+  ) => Promise<void>;
 }
 
 export const UserContext = createContext<userContextValue | undefined>(

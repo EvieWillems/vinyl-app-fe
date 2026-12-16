@@ -6,3 +6,9 @@ export interface RecordItem {
 export interface User {
   id: number;
 }
+
+export interface RegisterUserResponse {
+  id: string;
+  name: string;
+  email: string;
+}

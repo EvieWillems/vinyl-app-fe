@@ -4,7 +4,9 @@ import {
   readToken,
   writeToken,
 } from "@/Authentication/TokenManger";
+import { ApiError } from "@/client/client";
 import postUserLogin from "@/client/postUserLogin";
+import postUserRegister from "@/client/postUserRegister";
 import { UserContext, type UserState } from "@/contexts/loginContext";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -29,17 +31,22 @@ export function UserProvider({ children }: { children: ReactNode }) {
     restoreSession();
   }, []);
   const userLogin = async (email: string, password: string) => {
-    const response = await postUserLogin(email, password);
-    console.log(response);
+    try {
+      const response = await postUserLogin(email, password);
+      console.log(response);
 
-    const token = response.token;
-    const userId = decodeToken(token);
-    console.log(userId);
-
-    writeToken(token);
-    setUserState({ status: "success", user: { id: Number(userId) } });
-    console.log(userState);
-    console.log(await readToken());
+      const token = response.token;
+      const userId = decodeToken(token);
+      console.log(userId);
+      writeToken(token);
+      setUserState({ status: "success", user: { id: Number(userId) } });
+      console.log(userState);
+      console.log(await readToken());
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setUserState({ status: "error", message: err.message });
+      }
+    }
   };
 
   const userRegister = async (
@@ -47,8 +54,18 @@ export function UserProvider({ children }: { children: ReactNode }) {
     email: string,
     password: string,
   ) => {
-    const response = await postUserRegister(name, email, password);
+    try {
+      console.log(name);
+      const response = await postUserRegister(name, email, password);
+      console.log(response);
+      userLogin(email, password);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setUserState({ status: "error", message: err.message });
+      }
+    }
   };
+
   const logOut = async () => {
     clearToken();
     setUserState({ status: "anonymous" });
@@ -56,7 +73,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <UserContext value={{ userState, userLogin, logOut }}>
+    <UserContext value={{ userState, userLogin, logOut, userRegister }}>
       {children}
     </UserContext>
   );

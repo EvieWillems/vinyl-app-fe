@@ -46,7 +46,10 @@ export default function UserLogin() {
     <View>
       <Controller
         control={control}
-        rules={{ required: true }}
+        rules={{
+          required: true,
+          pattern: { value: /^\S+@\S+$/i, message: "must be a vaild email" },
+        }}
         name="email"
         render={({ field: { onChange, onBlur, value } }) => (
           <TextInput
