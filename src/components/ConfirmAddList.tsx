@@ -1,6 +1,13 @@
 import useConfirmAddList from "@/hooks/useConfirmAddList";
 import { RecordItem } from "@/types/types";
-import { Dimensions, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Link } from "expo-router";
+import {
+  Dimensions,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+} from "react-native";
 
 const { height } = Dimensions.get("screen");
 
@@ -16,9 +23,15 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
     return (
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem) => (
-          <View key={c.id}>
-            <Text>{c.title}</Text>
-          </View>
+          <Link
+            key={c.id}
+            href={{ pathname: "/records/[id]", params: { id: c.id } }}
+            asChild
+          >
+            <Pressable style={styles.item}>
+              <Text>{c.title}</Text>
+            </Pressable>
+          </Link>
         ))}
       </ScrollView>
     );
