@@ -50,12 +50,16 @@ describe("Test ConfirmAddList", () => {
     const barcode = "0000";
     jest.spyOn(APIfetch, "default").mockReturnValue(mockFetch(barcode));
     await render(<ConfirmAddList barcode={barcode} />);
-    expect(screen.getByText("404: Unable to find records")).toBeTruthy();
+    expect(
+      screen.getByText("No records were found that match that barcode"),
+    ).toBeTruthy();
   });
   test("test ConfirmAddList renders error screen if API call fails", async () => {
     const barcode = "";
     jest.spyOn(APIfetch, "default").mockReturnValue(mockFetch(barcode));
     await render(<ConfirmAddList barcode={barcode} />);
-    expect(screen.getByText("404: Unable to find records")).toBeTruthy();
+    expect(
+      screen.getByText("500: Unknown server error, please try again later"),
+    ).toBeTruthy();
   });
 });

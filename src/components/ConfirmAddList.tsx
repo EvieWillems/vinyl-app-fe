@@ -20,6 +20,13 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
 
   if (listState.status === "success") {
     console.log(listState.content);
+    if (listState.content.records.length === 0) {
+      return (
+        <View>
+          <Text>No records were found that match that barcode</Text>
+        </View>
+      );
+    }
     return (
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem) => (
@@ -33,7 +40,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
     console.log(listState.message);
     return (
       <View>
-        <Text>404: Unable to find records</Text>
+        <Text>500: Unknown server error, please try again later</Text>
       </View>
     );
   } else if (listState.status === "loading") {
