@@ -1,0 +1,36 @@
+import { ApiError } from "@/client/client";
+import getRecordCollection from "@/client/getRecordCollection";
+import { RecordItem } from "@/types/types";
+import { useEffect, useState } from "react";
+
+type RecordListStatus =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "success"; content: { collection: RecordItem[] } };
+
+export default function useRecordList(userId: string) {
+  const [recordListState, setRecordListState] = useState<RecordListStatus>({
+    status: "loading",
+  });
+
+  useEffect(() => {
+    const loadUsersRecords = async (userId: string) => {
+      try {
+        console.log(userId);
+        const userRecordsResult = await getRecordCollection(userId);
+        console.log("sent");
+        setRecordListState({ status: "success", content: userRecordsResult });
+      } catch (err) {
+        if (err instanceof ApiError) {
+          setRecordListState({
+            status: "error",
+            message: err.message,
+          });
+        }
+      }
+    };
+    loadUsersRecords(userId);
+  }, []);
+
+  return recordListState;
+}

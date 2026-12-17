@@ -3,9 +3,6 @@ import getRecordsFromBarcode from "@/client/getRecordsFromBarcode";
 import { RecordItem } from "@/types/types";
 import { useEffect, useState } from "react";
 
-const dummyStatus: string = "ok";
-const dummyList = ["a", "a", "a", "a", "a"];
-
 type ListStatus =
   | { status: "loading" }
   | { status: "error"; message: string }
