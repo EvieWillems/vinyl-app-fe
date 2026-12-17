@@ -1,4 +1,4 @@
-import apiGet from "./client";
+import { apiGet } from "./client";
 
 export default function postUserLogin(email: string, password: string) {
   const userLogin = apiGet<{ token: string }>("/api/auth/login", {

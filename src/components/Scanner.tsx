@@ -5,7 +5,7 @@ import {
     useCameraPermissions,
 } from "expo-camera";
 import { useState } from "react";
-import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Button, Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function Scanner(props: {
   stateHandler: (barcode: string) => void;
@@ -56,17 +56,19 @@ export default function Scanner(props: {
 
   return (
     <View style={styles.container}>
-      <CameraView
-        style={styles.camera}
-        barcodeScannerSettings={{ barcodeTypes: permissibleBarcodes }}
-        onBarcodeScanned={({ data }) => {
-          if (hasScanned !== true) {
-            hasScanned = true;
-            stateHandler(data);
-          }
-        }}
-        facing={facing}
-      />
+      <View style={[styles.camera, Platform.OS === "web" && { transform: [{ scaleX: -1 }] }]}>
+        <CameraView
+          style={styles.camera}
+          barcodeScannerSettings={{ barcodeTypes: permissibleBarcodes }}
+          onBarcodeScanned={({ data }) => {
+            if (hasScanned !== true) {
+              hasScanned = true;
+              stateHandler(data);
+            }
+          }}
+          facing={facing}
+        />
+      </View>
       <View style={styles.buttonContainer}>
         <TouchableOpacity style={styles.button} onPress={toggleCameraFacing}>
           <Text style={styles.text}>Flip Camera</Text>

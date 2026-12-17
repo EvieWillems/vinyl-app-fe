@@ -2,7 +2,10 @@ export interface RecordItem {
   id: number;
   artist: string;
   title: string;
-  year: number
+  artist: string;
+  format: string[];
+  year: number;
+  cover_image: string;
   cover_url: string;
 }
 

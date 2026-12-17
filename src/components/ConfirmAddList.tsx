@@ -1,5 +1,9 @@
 import useConfirmAddList from "@/hooks/useConfirmAddList";
+import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
+import { router } from "expo-router";
+import { Popup } from "./Popup";
+import { VinylCard } from "./VinylCard";
 import {
     ActivityIndicator,
     Dimensions,
@@ -17,6 +21,17 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
   }
 
   const listState = useConfirmAddList(props.barcode);
+  const popup = usePopup()
+
+  if (listState.status === "error") {
+    return (
+      <Popup
+        content={{ title: "Something went wrong", message: listState.message, tone: "error" }}
+        onClose={() => router.push("/tabs/scannerTab")}
+      />
+    );
+  }
+
 
   if (listState.status === "success") {
     console.log(listState.content);
@@ -30,9 +45,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
     return (
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem) => (
-          <View key={c.id}>
-            <Text>{c.title}</Text>
-          </View>
+          <VinylCard key={c.id} artist={c.artist} title={c.title} year={c.year} coverImage={c.cover_image} format={c.format} id={c.id} />
         ))}
       </ScrollView>
     );
@@ -51,7 +64,10 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
       </View>
     );
   }
+  return null;
 }
+
+
 
 const styles = StyleSheet.create({
   scrollView: {

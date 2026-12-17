@@ -11,6 +11,7 @@ export default function Tab() {
   
   useFocusEffect(
     useCallback(() => {
+      setBarcodeState(undefined);
       setIsFocused(true);
 
       return () => {

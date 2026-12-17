@@ -1,4 +1,4 @@
-import apiGet from "@/client/client";
+import { apiGet } from "@/client/client";
 import { RegisterUserResponse } from "@/types/types";
 
 export default function postUserRegister(
