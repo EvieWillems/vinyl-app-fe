@@ -22,6 +22,9 @@ export async function apiGet<T>(
   const response = await fetch(apiUrl + path, args ? args : undefined);
 
   if (!response.ok) {
+    if(response.status === 404){
+      throw new ApiError("No vinyl record found matching that barcode", 404);
+    }
     throw new ApiError("problem connecting to API", 500);
   }
 
