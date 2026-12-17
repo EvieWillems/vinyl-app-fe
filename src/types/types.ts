@@ -1,10 +1,19 @@
 export interface RecordItem {
   id: number;
+  artist: string;
   title: string;
   artist: string;
-  year: string;
+  format: string[];
+  year: number;
   cover_image: string;
-  format: string[]
+  cover_url: string;
+}
+
+export interface FeedItem {
+  id: number;
+  user: string;
+  date_added: string;
+  vinyl : RecordItem | null
 }
 
 export interface User {

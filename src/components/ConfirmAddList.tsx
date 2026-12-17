@@ -2,9 +2,16 @@ import useConfirmAddList from "@/hooks/useConfirmAddList";
 import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
 import { router } from "expo-router";
-import { Dimensions, ScrollView, StyleSheet } from "react-native";
 import { Popup } from "./Popup";
 import { VinylCard } from "./VinylCard";
+import {
+    ActivityIndicator,
+    Dimensions,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 
 const { height } = Dimensions.get("screen");
 
@@ -28,12 +35,33 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
 
   if (listState.status === "success") {
     console.log(listState.content);
+    if (listState.content.records.length === 0) {
+      return (
+        <View>
+          <Text>No records were found that match that barcode</Text>
+        </View>
+      );
+    }
     return (
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem) => (
           <VinylCard key={c.id} artist={c.artist} title={c.title} year={c.year} coverImage={c.cover_image} format={c.format} id={c.id} />
         ))}
       </ScrollView>
+    );
+  } else if (listState.status === "error") {
+    console.log(listState.message);
+    return (
+      <View>
+        <Text>500: Unknown server error, please try again later</Text>
+      </View>
+    );
+  } else if (listState.status === "loading") {
+    return (
+      <View>
+        <ActivityIndicator />
+        <Text>Loading records...</Text>
+      </View>
     );
   }
   return null;
