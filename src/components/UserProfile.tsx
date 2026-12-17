@@ -1,15 +1,8 @@
-import { useReadToken } from "@/hooks/useReadToken";
 import useUserProfile from "@/hooks/useUserProfile";
 import { Text, View } from "react-native";
 
 export default function UserProfile() {
-  const tokenState = useReadToken();
-
-  if (!tokenState) {
-    return <Text>Login is Required</Text>;
-  }
-
-  const userProfileState = useUserProfile(tokenState);
+  const userProfileState = useUserProfile();
 
   if (userProfileState.status === "loading") {
     return <Text>Loading User Profile</Text>;
@@ -18,8 +11,8 @@ export default function UserProfile() {
   if (userProfileState.status === "success") {
     return (
       <View>
-        <Text>{userProfileState.content.user.username}</Text>
-        <Text>{userProfileState.content.user.email}</Text>
+        <Text>Username: {userProfileState.content.user.username}</Text>
+        <Text>Email: {userProfileState.content.user.email}</Text>
       </View>
     );
   }

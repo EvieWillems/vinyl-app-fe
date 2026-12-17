@@ -1,3 +1,4 @@
+import { readToken } from "@/Authentication/TokenManger";
 import { ApiError } from "@/client/client";
 import getUserProfile from "@/client/getUserProfile";
 import { UserProfileItem } from "@/types/types";
@@ -8,14 +9,18 @@ type UserProfileStatus =
   | { status: "error"; message: string }
   | { status: "success"; content: { user: UserProfileItem } };
 
-export default function useUserProfile(token: string) {
+export default function useUserProfile() {
   const [userProfileState, setUserProfileState] = useState<UserProfileStatus>({
     status: "loading",
   });
 
   useEffect(() => {
-    const loadUserProfile = async (token: string) => {
+    const loadUserProfile = async () => {
       try {
+        const token = await readToken();
+        if (!token) {
+          throw new Error("token not found");
+        }
         const userProfile = await getUserProfile(token);
         setUserProfileState({ status: "success", content: userProfile });
       } catch (err) {
@@ -24,7 +29,7 @@ export default function useUserProfile(token: string) {
         }
       }
     };
-    loadUserProfile(token);
+    loadUserProfile();
   }, []);
   return userProfileState;
 }

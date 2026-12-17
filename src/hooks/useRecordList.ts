@@ -1,12 +1,12 @@
 import { ApiError } from "@/client/client";
 import getRecordCollection from "@/client/getRecordCollection";
-import { RecordItem } from "@/types/types";
+import { RecordItemCollection } from "@/types/types";
 import { useEffect, useState } from "react";
 
 type RecordListStatus =
   | { status: "loading" }
   | { status: "error"; message: string }
-  | { status: "success"; content: { collection: RecordItem[] } };
+  | { status: "success"; content: { collection: RecordItemCollection[] } };
 
 export default function useRecordList(userId: string) {
   const [recordListState, setRecordListState] = useState<RecordListStatus>({
