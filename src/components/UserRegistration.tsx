@@ -5,7 +5,9 @@ import { Pressable, Text, TextInput, View } from "react-native";
 type RegisterForm = {
   name: string;
   email: string;
+  username: string;
   password: string;
+  address: string;
 };
 
 export default function UserRegistration() {
@@ -21,7 +23,13 @@ export default function UserRegistration() {
 
   const onSubmit = (data: RegisterForm) => {
     console.log(data);
-    const registeredUser = userRegister(data.name, data.email, data.password);
+    const registeredUser = userRegister(
+      data.name,
+      data.email,
+      data.username,
+      data.password,
+      data.address,
+    );
   };
 
   return (
@@ -41,7 +49,7 @@ export default function UserRegistration() {
           />
         )}
       />
-      <Text>Eamil</Text>
+      <Text>Email</Text>
       <Controller
         control={control}
         name="email"
@@ -61,10 +69,42 @@ export default function UserRegistration() {
       />
       {errors.email && <Text>A Vaild Email is Required</Text>}
 
+      <Text>username</Text>
+      <Controller
+        control={control}
+        name="username"
+        rules={{ required: true }}
+        render={({ field: { onChange, onBlur, value } }) => (
+          <TextInput
+            style={{ borderWidth: 1, marginBottom: 10 }}
+            placeholder="password"
+            onBlur={onBlur}
+            onChangeText={onChange}
+            value={value}
+          />
+        )}
+      />
+
       <Text>Password</Text>
       <Controller
         control={control}
         name="password"
+        rules={{ required: true }}
+        render={({ field: { onChange, onBlur, value } }) => (
+          <TextInput
+            style={{ borderWidth: 1, marginBottom: 10 }}
+            placeholder="password"
+            onBlur={onBlur}
+            onChangeText={onChange}
+            value={value}
+          />
+        )}
+      />
+
+      <Text>Address</Text>
+      <Controller
+        control={control}
+        name="address"
         rules={{ required: true }}
         render={({ field: { onChange, onBlur, value } }) => (
           <TextInput

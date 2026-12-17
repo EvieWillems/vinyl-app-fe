@@ -14,7 +14,9 @@ export interface userContextValue {
   userRegister: (
     name: string,
     email: string,
+    username: string,
     password: string,
+    address: string,
   ) => Promise<void>;
 }
 
