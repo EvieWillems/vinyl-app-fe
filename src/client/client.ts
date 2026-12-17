@@ -18,12 +18,17 @@ export class ApiError extends Error {
 export default async function apiGet<T>(
   path: string,
   args?: FetchArgs,
-): Promise<T> {
-  const response = await fetch(apiUrl + path, args ? args : undefined);
-
-  if (!response.ok) {
-    throw new ApiError("problem connecting to API", 500);
+): Promise<T | void> {
+  try {
+    const response = await fetch(apiUrl + path, args ? args : undefined);
+    if (!response.ok) {
+      console.log(await response.json());
+      throw new ApiError(await response.json(), response.status);
+    }
+    return (await response.json()) as T;
+  } catch (err) {
+    if (err instanceof Error) {
+      throw new ApiError(err.message, 500);
+    }
   }
-
-  return (await response.json()) as T;
 }
