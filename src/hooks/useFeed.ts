@@ -8,7 +8,7 @@ type ListStatus =
   | { status: "error"; message: string }
   | { status: "success"; content: FeedItem[]};
 
-export default function useConfirmAddList() {
+export default function useFeed() {
   const [confirmListState, setConfirmListState] = useState<ListStatus>({
     status: "loading",
   });

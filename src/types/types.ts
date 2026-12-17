@@ -10,6 +10,6 @@ export interface FeedItem {
   id: number;
   user: string;
   date_added: string;
-  vinyl : RecordItem
+  vinyl : RecordItem | null
 }
 
