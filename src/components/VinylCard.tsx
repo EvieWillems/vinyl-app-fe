@@ -1,19 +1,22 @@
 import { Image } from "expo-image";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { AddToCollectionButton } from "./AddToCollectionButton";
 
 interface VinylCardProps {
     artist: string,
     coverImage: string,
     title: string,
     year: string,
+    format: string[];
+    id: number;
 }
 
 const blurhash =
     '|rF?hV%2WCj[ayj[a|j[az_NaeWBj@ayfRayfQfQM{M|azj[azf6fQfQfQIpWXofj[ayj[j[fQayWCoeoeaya}j[ayfQa{oLj?j[WVj[ayayj[fQoff7azayj[ayj[j[ayofayayayj[fQj[ayayj[ayfjj[j[ayjuayj[';
 
 
-export function VinylCard({ artist, coverImage, title, year }: VinylCardProps) {
-
+export function VinylCard({ artist, coverImage, title, year, format, id }: VinylCardProps) {
+    console.log(format)
     return (
         <View style={styles.card}>
             <Image
@@ -27,9 +30,7 @@ export function VinylCard({ artist, coverImage, title, year }: VinylCardProps) {
                 <Text style={styles.title} numberOfLines={1}>{title}</Text>
                 <Text style={styles.artist} numberOfLines={1}>{artist}</Text>
                 <Text style={styles.year}>{year}</Text>
-                <Pressable style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-                    <Text style={styles.buttonText}>Add</Text>
-                </Pressable>
+                <AddToCollectionButton key={id} recordId={id}/>
             </View>
         </View>
     );

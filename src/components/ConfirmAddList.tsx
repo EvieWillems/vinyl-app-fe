@@ -17,7 +17,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
     return (
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem) => (
-          <VinylCard key={c.id} artist={c.artist} title={c.title} year={c.year} coverImage={c.cover_image} />
+          <VinylCard key={c.id} artist={c.artist} title={c.title} year={c.year} coverImage={c.cover_image} format={c.format} id={c.id}/>
         ))}
       </ScrollView>
     );

@@ -15,7 +15,7 @@ export class ApiError extends Error {
   }
 }
 
-export default async function apiGet<T>(
+export async function apiGet<T>(
   path: string,
   args?: FetchArgs,
 ): Promise<T> {
@@ -23,6 +23,28 @@ export default async function apiGet<T>(
 
   if (!response.ok) {
     throw new ApiError("problem connecting to API", 500);
+  }
+
+  return (await response.json()) as T;
+}
+
+
+export async function apiPost<T>(
+  path: string,
+  body?: unknown,
+  args?: FetchArgs,
+): Promise<T> {
+  const headers = new Headers(args?.headers);
+  headers.set("Content-Type", "application/json");
+
+  const response = await fetch(apiUrl + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...args?.headers },
+    body: JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    throw new ApiError("problem connecting to API", response.status);
   }
 
   return (await response.json()) as T;

@@ -3,7 +3,8 @@ export interface RecordItem {
   title: string;
   artist: string;
   year: string;
-  cover_image:string;
+  cover_image: string;
+  format: string[]
 }
 
 export interface User {
