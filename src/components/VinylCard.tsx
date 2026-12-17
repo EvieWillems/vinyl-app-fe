@@ -30,9 +30,16 @@ export function VinylCard({ artist, coverImage, title, year, format, id }: Vinyl
                 <Text style={styles.title} numberOfLines={1}>{title}</Text>
                 <Text style={styles.artist} numberOfLines={1}>{artist}</Text>
                 <Text style={styles.year}>{year}</Text>
-                <AddToCollectionButton key={id} recordId={id}/>
+                <View style={styles.labels}>
+                    {format.map((label) => {
+                        return (
+                            <Text key={label} style={styles.label}>{label}</Text>
+                        )
+                    })}
+                </View>
+                <AddToCollectionButton key={id} recordId={id} />
             </View>
-        </View>
+        </View >
     );
 
 }
@@ -61,4 +68,13 @@ const styles = StyleSheet.create({
     },
     pressed: { opacity: 0.6 },
     buttonText: { color: "#fff", fontWeight: "600" },
+    label: {
+        alignSelf: "flex-start",
+        paddingVertical: 2,
+        paddingHorizontal: 8,
+        borderRadius: 999,
+        backgroundColor: "#eee",
+    },
+    labels: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 4 },
+    labelText: { fontSize: 11, fontWeight: "600", color: "#444" },
 });

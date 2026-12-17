@@ -21,7 +21,7 @@ interface AddUserCollectionResponse {
 
 
 
-export default async function AddUserCollection(recordId: number, id: number) {
+export default async function addUserCollection(recordId: number) {
     const token = await readToken();
     return apiPost<AddUserCollectionResponse>(
         "/api/me/collection",

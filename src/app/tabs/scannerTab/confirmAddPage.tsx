@@ -8,5 +8,6 @@ export default function ConfirmAddPage() {
   if (barcodeState === undefined) {
     return <Redirect href="/tabs/scannerTab" />;
   }
+
   return <ConfirmAddList barcode={barcodeState} />;
 }
