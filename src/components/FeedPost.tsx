@@ -5,11 +5,15 @@ export default function FeedCard(props: FeedItem) {
     return(
         <View>
             <Text>{props.user}</Text>
-            <Image
-                source={{ uri: props.vinyl.cover_url }}
-                style={styles.cover}
-            />
-            <Text>{props.vinyl.artist}, {props.vinyl.title}</Text>
+            {props.vinyl ?
+            <View>
+                <Image
+                    source={{ uri: props.vinyl.cover_url }}
+                    style={styles.cover}
+                />
+                <Text>{props.vinyl.artist}, {props.vinyl.title}</Text>
+            </View>
+            : <Text>Post failed to load</Text>}
         </View>
     )
 }

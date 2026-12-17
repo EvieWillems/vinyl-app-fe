@@ -1,7 +1,7 @@
 import FeedCard from "@/components/FeedPost";
 import useFeed from "@/hooks/useFeed";
 import { FeedItem } from "@/types/types";
-import { Dimensions, ScrollView, StyleSheet } from "react-native";
+import { ActivityIndicator, Dimensions, ScrollView, StyleSheet, Text, View } from "react-native";
 
 const { height } = Dimensions.get("screen");
 
@@ -17,6 +17,13 @@ export default function Tab() {
           <FeedCard key={c.id} id={c.id} user={c.user} vinyl={c.vinyl} date_added={c.date_added} />
         ))}
       </ScrollView>
+    );
+  } else if (listState.status === "loading") {
+      return (
+        <View>
+          <ActivityIndicator />
+          <Text>Loading feed</Text>
+        </View>
     );
   }
 }
