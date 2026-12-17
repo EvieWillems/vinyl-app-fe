@@ -15,6 +15,15 @@ export default function TabLayout() {
           title: "Scan Record",
         }}
       />
+      <Tabs.Screen name="userLoginTab" options={{ title: "User Login" }} />
+      <Tabs.Screen
+        name="userRegisterTab"
+        options={{ title: "Register as a New User" }}
+      />
+      <Tabs.Screen
+        name="recordTab"
+        options={{ title: "User Record Collection" }}
+      />
     </Tabs>
   );
 }
