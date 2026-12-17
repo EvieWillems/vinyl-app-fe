@@ -6,7 +6,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "My Collection",
+          title: "Feed",
         }}
       />
       <Tabs.Screen

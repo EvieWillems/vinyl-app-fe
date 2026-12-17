@@ -52,11 +52,19 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const userRegister = async (
     name: string,
     email: string,
+    username: string,
     password: string,
+    address: string,
   ) => {
     try {
       console.log(name);
-      const response = await postUserRegister(name, email, password);
+      const response = await postUserRegister(
+        name,
+        email,
+        username,
+        password,
+        address,
+      );
       console.log(response);
       userLogin(email, password);
     } catch (err) {

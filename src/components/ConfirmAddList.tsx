@@ -1,6 +1,17 @@
 import useConfirmAddList from "@/hooks/useConfirmAddList";
+import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
-import { Dimensions, ScrollView, StyleSheet, Text, View } from "react-native";
+import { router } from "expo-router";
+import { Popup } from "./Popup";
+import { VinylCard } from "./VinylCard";
+import {
+    ActivityIndicator,
+    Dimensions,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 
 const { height } = Dimensions.get("screen");
 
@@ -10,20 +21,53 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
   }
 
   const listState = useConfirmAddList(props.barcode);
+  const popup = usePopup()
+
+  if (listState.status === "error") {
+    return (
+      <Popup
+        content={{ title: "Something went wrong", message: listState.message, tone: "error" }}
+        onClose={() => router.push("/tabs/scannerTab")}
+      />
+    );
+  }
+
 
   if (listState.status === "success") {
     console.log(listState.content);
+    if (listState.content.records.length === 0) {
+      return (
+        <View>
+          <Text>No records were found that match that barcode</Text>
+        </View>
+      );
+    }
     return (
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem) => (
-          <View key={c.id}>
-            <Text>{c.title}</Text>
-          </View>
+          <VinylCard key={c.id} artist={c.artist} title={c.title} year={c.year} coverImage={c.cover_image} format={c.format} id={c.id} />
         ))}
       </ScrollView>
     );
+  } else if (listState.status === "error") {
+    console.log(listState.message);
+    return (
+      <View>
+        <Text>500: Unknown server error, please try again later</Text>
+      </View>
+    );
+  } else if (listState.status === "loading") {
+    return (
+      <View>
+        <ActivityIndicator />
+        <Text>Loading records...</Text>
+      </View>
+    );
   }
+  return null;
 }
+
+
 
 const styles = StyleSheet.create({
   scrollView: {
