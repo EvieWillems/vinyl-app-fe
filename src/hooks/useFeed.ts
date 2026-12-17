@@ -22,12 +22,10 @@ export default function useFeed() {
           content: feed,
         });
       } catch (err) {
-        if (err instanceof ApiError) {
           setConfirmListState({
             status: "error",
-            message: err.message,
+            message: err instanceof ApiError ? err.message : "Something went wrong",
           });
-        }
       }
     };
     loadFeed();

@@ -38,7 +38,7 @@ export default function Tab() {
     console.log(listState.message);
     return (
       <View>
-        <Text>Something went wrong</Text>
+        <Text>{listState.message}</Text>
       </View>
     );}
 }

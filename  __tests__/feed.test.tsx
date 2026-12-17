@@ -2,7 +2,7 @@ import Tab from "@/app/tabs/index";
 import { ApiError } from "@/client/client";
 import * as APIfetch from "@/client/getFeed";
 import { FeedItem } from "@/types/types";
-import { render, screen } from "@testing-library/react-native";
+import { cleanup, render, screen } from "@testing-library/react-native";
 
 const mockFeed: FeedItem[] = [
   {
@@ -31,6 +31,11 @@ const mockFeed: FeedItem[] = [
   },
 ];
 
+afterEach(() => {
+    cleanup();
+    jest.restoreAllMocks();
+});
+
 describe("Feed Page", () => {
     test("renders loading screen", async () => {
         let resolveFetch: (value: FeedItem[]) => void = () => {};
@@ -52,10 +57,10 @@ describe("Feed Page", () => {
 
         await render(<Tab />);
 
-        expect(screen.findByText("John")).toBeTruthy();
-        expect(screen.getByText("Jane")).toBeTruthy();
-        expect(screen.getByText("Radiohead, OK Computer")).toBeTruthy();
-        expect(screen.getByText("Pink Floyd, The Dark Side of the Moon")).toBeTruthy();
+        expect(await screen.findByText("John")).toBeTruthy();
+        expect(await screen.findByText("Jane")).toBeTruthy();
+        expect(await screen.findByText("Radiohead, OK Computer")).toBeTruthy();
+        expect(await screen.findByText("Pink Floyd, The Dark Side of the Moon")).toBeTruthy();
     });
 
     test("renders message when no records have been added", async () => {
@@ -81,7 +86,7 @@ describe("Feed Page", () => {
 
         await render(<Tab />);
 
-        expect(screen.getByText("Paul")).toBeTruthy();
+        expect(await screen.findByText("Paul")).toBeTruthy();
         expect(await screen.findByText("Post failed to load")).toBeTruthy();
 
     });
@@ -116,6 +121,6 @@ describe("Feed Page", () => {
 
         await render(<Tab />);
 
-        expect(screen.findByText("Something went wrong")).toBeTruthy();
+        expect(await screen.findByText("problem connecting to API")).toBeTruthy();
     });
 });
