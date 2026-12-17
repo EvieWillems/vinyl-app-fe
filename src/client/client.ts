@@ -39,7 +39,7 @@ export async function apiPost<T>(
 
   const response = await fetch(apiUrl + path, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...args?.headers },
+    headers,
     body: JSON.stringify(body),
   });
 

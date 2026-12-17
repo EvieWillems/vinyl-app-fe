@@ -1,3 +1,4 @@
+import { readToken } from "@/Authentication/TokenManger";
 import { apiPost } from "./client";
 
 interface AddUserCollectionResponse {
@@ -19,6 +20,12 @@ interface AddUserCollectionResponse {
 }
 
 
-export default function AddUserCollection(recordId: number, id: number) {
-    return apiPost<AddUserCollectionResponse>(`/api/${id}/collection`, { record_id: recordId }); //TODO: use currUser id
+
+export default async function AddUserCollection(recordId: number, id: number) {
+    const token = await readToken();
+    return apiPost<AddUserCollectionResponse>(
+        "/api/me/collection",
+        { record_id: recordId },
+        token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
+    );
 }
