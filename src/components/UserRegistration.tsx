@@ -9,7 +9,7 @@ type RegisterForm = {
 };
 
 export default function UserRegistration() {
-  const { userRegister, userLogin } = useLogin();
+  const { userRegister } = useLogin();
 
   const {
     control,
@@ -26,6 +26,7 @@ export default function UserRegistration() {
 
   return (
     <View>
+      <Text>Name</Text>
       <Controller
         control={control}
         rules={{ required: true }}
@@ -40,7 +41,7 @@ export default function UserRegistration() {
           />
         )}
       />
-
+      <Text>Eamil</Text>
       <Controller
         control={control}
         name="email"
@@ -60,6 +61,7 @@ export default function UserRegistration() {
       />
       {errors.email && <Text>A Vaild Email is Required</Text>}
 
+      <Text>Password</Text>
       <Controller
         control={control}
         name="password"

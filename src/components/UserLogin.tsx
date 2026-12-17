@@ -44,6 +44,7 @@ export default function UserLogin() {
 
   return (
     <View>
+      <Text>Email</Text>
       <Controller
         control={control}
         rules={{
@@ -60,7 +61,7 @@ export default function UserLogin() {
           />
         )}
       />
-
+      <Text>Password</Text>
       <Controller
         control={control}
         name="password"

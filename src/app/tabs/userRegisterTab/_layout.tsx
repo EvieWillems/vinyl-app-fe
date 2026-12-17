@@ -1,9 +1,10 @@
-import { Stack } from "expo-router";
+import { View } from "react-native";
+import RegisterTab from ".";
 
 export default function Layout() {
   return (
-    <Stack>
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-    </Stack>
+    <View>
+      <RegisterTab />
+    </View>
   );
 }

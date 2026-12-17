@@ -1,7 +1,7 @@
 import UserLogin from "@/components/UserLogin";
 import { View } from "react-native";
 
-export default function loginTab() {
+export default function LoginTab() {
   return (
     <View>
       <UserLogin />
