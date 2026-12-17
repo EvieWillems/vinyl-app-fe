@@ -12,3 +12,9 @@ export interface RegisterUserResponse {
   name: string;
   email: string;
 }
+
+export interface UserProfileItem {
+  user_id: number;
+  username: string;
+  email: string;
+}
