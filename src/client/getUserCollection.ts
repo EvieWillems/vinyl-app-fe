@@ -1,5 +1,5 @@
 import { RecordItem } from "@/types/types";
-import apiGet from "./client";
+import { apiGet } from "./client";
 
 export default function getUserCollection(user_id: number) {
   const recordsList = apiGet<{ collection: RecordItem[] }>(

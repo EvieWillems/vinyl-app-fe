@@ -1,5 +1,4 @@
 import { readToken } from "@/Authentication/TokenManger";
-import { ApiError } from "@/client/client";
 import getUserProfile from "@/client/getUserProfile";
 import { UserProfileItem } from "@/types/types";
 import { useEffect, useState } from "react";
@@ -22,9 +21,9 @@ export default function useUserProfile() {
           throw new Error("token not found");
         }
         const userProfile = await getUserProfile(token);
-        setUserProfileState({ status: "success", content: userProfile });
+        setUserProfileState({ status: "success", content: await userProfile });
       } catch (err) {
-        if (err instanceof ApiError) {
+        if (err instanceof Error) {
           setUserProfileState({ status: "error", message: err.message });
         }
       }
