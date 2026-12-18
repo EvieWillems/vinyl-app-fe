@@ -15,10 +15,7 @@ export class ApiError extends Error {
   }
 }
 
-export default async function apiGet<T>(
-  path: string,
-  args?: FetchArgs,
-): Promise<T> {
+export async function apiGet<T>(path: string, args?: FetchArgs): Promise<T> {
   const response = await fetch(apiUrl + path, args).catch((err) => {
     console.error("[apiGet] network failure", err);
     throw new ApiError("Network error, check your connection", 0);
