@@ -7,7 +7,6 @@ export default function Map() {
 
   const mapDataState = useMapData()
   const {userState} = useLogin()
-  console.log("mapDataState:", mapDataState);
   if (mapDataState.status === "success") {
     return (
     <MapView initialRegion={userState.status === "success" ? {latitude: mapDataState.content.users[0].lat, longitude: mapDataState.content.users[0].long, latitudeDelta: 0.04, longitudeDelta: 0.05}

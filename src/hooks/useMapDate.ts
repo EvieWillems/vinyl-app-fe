@@ -18,7 +18,6 @@ export default function useMapData() {
     const loadMapData = async () => {
       try {
         const token = await readToken();
-
         const mapData = await getMapData(token);
         setMapDataState({ status: "success", content: mapData });
       } catch (err) {
