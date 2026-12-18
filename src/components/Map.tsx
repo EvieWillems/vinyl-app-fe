@@ -22,16 +22,18 @@ export default function Map() {
     <MapView initialRegion={initialRegion} mapType="standard" zoomEnabled={true} style={{ flex: 1 }}>
       {users.map((user, index) => (
         <Marker key={user.id} coordinate={{latitude: user.lat, longitude: user.long}}
+          // image={require("")} maybe get a vinyl record here to replace the pin icons
           pinColor={userState.status === "success" && index === 0 ? "rgb(236, 181, 30)" : "rgb(58, 123, 207)"}>
           <Callout> 
             <Text>@{user.username}</Text>
-            <Text>See Collection</Text> {/* Eventually put onPress in callout for navigation to other user's record page once set up */}
-            </Callout>
+            <Text>See Collection</Text> 
+            {/* Eventually put onPress in callout for navigation to other user's record page once set up */ }
+          </Callout>
         </Marker>
         ))
       }
     </MapView>
-    )
+  )
 }
   
 
