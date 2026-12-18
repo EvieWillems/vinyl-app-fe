@@ -1,6 +1,7 @@
 import { readToken } from "@/Authentication/TokenManger";
 import { ApiError } from "@/client/client";
 import getMapData from "@/client/getMapData";
+import { UserState } from "@/contexts/loginContext";
 import { MapData } from "@/types/types";
 import { useEffect, useState } from "react";
 
@@ -9,7 +10,9 @@ type MapDataStatus =
   | { status: "error"; message: string }
   | { status: "success"; content: { users: MapData[] } };
 
-export default function useMapData() {
+
+
+export default function useMapData(userState: UserState) {
   const [mapDataState, setMapDataState] = useState<MapDataStatus>({
     status: "loading",
   });
@@ -27,6 +30,6 @@ export default function useMapData() {
       }
     };
     loadMapData();
-  }, []);
+  }, [userState]);
   return mapDataState;
 }

@@ -4,31 +4,36 @@ import { Text } from "react-native";
 import MapView, { Callout, Marker } from "react-native-maps";
 
 export default function Map() {
-
-  const mapDataState = useMapData()
   const {userState} = useLogin()
-  if (mapDataState.status === "success") {
-    return (
-    <MapView initialRegion={userState.status === "success" ? {latitude: mapDataState.content.users[0].lat, longitude: mapDataState.content.users[0].long, latitudeDelta: 0.04, longitudeDelta: 0.05}
-    : {latitude: 51.4779, longitude:-0.0015, latitudeDelta: 0.04, longitudeDelta: 0.05}}
-   mapType="standard" zoomEnabled={true} style={{ flex: 1 }}>
-
-      {mapDataState.content.users.map((user) => (
-        <Marker key={user.id} coordinate={{latitude: user.lat, longitude: user.long}} pinColor="rgb(58, 123, 207)">
-          <Callout> 
-            <Text>@{user.username}</Text>
-          </Callout>
-        </Marker>
-      ))
-  }
-  </MapView>
-  )} else if (mapDataState.status === "loading") {
+  const mapDataState = useMapData(userState)
+  if (mapDataState.status === "loading") {
     return (
       <Text>Loading Map...</Text>
     )
-  } return (
-    <Text>{mapDataState.message}</Text>
-  )
+  } else if (mapDataState.status ==="error") {
+    return (
+      <Text>{mapDataState.message}</Text>
+  )}
+  const users = mapDataState.content.users
+  const initialRegion = userState.status === "success" && users.length > 0 
+    ? {latitude: users[0].lat, longitude: users[0].long, latitudeDelta: 0.04, longitudeDelta: 0.05}
+    : {latitude: 51.4779, longitude: -0.0015, latitudeDelta: 0.04, longitudeDelta: 0.05}
+  return (
+    <MapView initialRegion={initialRegion} mapType="standard" zoomEnabled={true} style={{ flex: 1 }}>
+      {users.map((user, index) => (
+        <Marker key={user.id} coordinate={{latitude: user.lat, longitude: user.long}}
+          pinColor={userState.status === "success" && index === 0 ? "rgb(236, 181, 30)" : "rgb(58, 123, 207)"}>
+          <Callout> 
+            <Text>@{user.username}</Text>
+            <Text>See Collection</Text> {/* Eventually put onPress in callout for navigation to other user's record page once set up */}
+            </Callout>
+        </Marker>
+        ))
+      }
+    </MapView>
+    )
 }
+  
+
 
 
