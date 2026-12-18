@@ -15,14 +15,22 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiGet<T>(path: string, args?: FetchArgs): Promise<T> {
-  const response = await fetch(apiUrl + path, args ? args : undefined);
+export default async function apiGet<T>(
+  path: string,
+  args?: FetchArgs,
+): Promise<T> {
+  const response = await fetch(apiUrl + path, args).catch((err) => {
+    console.error("[apiGet] network failure", err);
+    throw new ApiError("Network error, check your connection", 0);
+  });
 
   if (!response.ok) {
-    if (response.status === 404) {
-      throw new ApiError("No vinyl record found matching that barcode", 404);
-    }
-    throw new ApiError("problem connecting to API", 500);
+    const body = await response.json().catch(() => ({}));
+    const detail = typeof body.detail === "string" ? body.detail : undefined;
+    throw new ApiError(
+      detail ?? `Request failed with status ${response.status}`,
+      response.status,
+    );
   }
 
   return (await response.json()) as T;
