@@ -21,7 +21,7 @@ export default function useUserProfile() {
           throw new Error("token not found");
         }
         const userProfile = await getUserProfile(token);
-        setUserProfileState({ status: "success", content: await userProfile });
+        setUserProfileState({ status: "success", content: userProfile });
       } catch (err) {
         if (err instanceof Error) {
           setUserProfileState({ status: "error", message: err.message });
