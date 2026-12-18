@@ -1,6 +1,6 @@
 import MapView from "react-native-maps";
 
-function App() {
+export default function Map() {
 
 
   return (
@@ -20,5 +20,3 @@ function App() {
 </MapView>
   )
 }
-
-export default App
