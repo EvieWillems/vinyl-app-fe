@@ -24,6 +24,10 @@ export default function TabLayout() {
         name="recordTab"
         options={{ title: "User Record Collection" }}
       />
+      <Tabs.Screen
+        name="mapTab"
+        options={{ title: "Map" }}
+      />
     </Tabs>
   );
 }
