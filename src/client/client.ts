@@ -18,17 +18,20 @@ export class ApiError extends Error {
 export default async function apiGet<T>(
   path: string,
   args?: FetchArgs,
-): Promise<T | void> {
-  try {
-    const response = await fetch(apiUrl + path, args ? args : undefined);
-    if (!response.ok) {
-      console.log(await response.json());
-      throw new ApiError(await response.json(), response.status);
-    }
-    return (await response.json()) as T;
-  } catch (err) {
-    if (err instanceof Error) {
-      throw new ApiError(err.message, 500);
-    }
+): Promise<T> {
+  const response = await fetch(apiUrl + path, args).catch((err) => {
+    console.error("[apiGet] network failure", err);
+    throw new ApiError("Network error, check your connection", 0);
+  });
+
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    const detail = typeof body.detail === "string" ? body.detail : undefined;
+    throw new ApiError(
+      detail ?? `Request failed with status ${response.status}`,
+      response.status,
+    );
   }
+
+  return (await response.json()) as T;
 }
