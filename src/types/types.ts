@@ -42,6 +42,14 @@ export interface UserProfileItem {
   email: string;
 }
 
+export interface MapData {
+  id: number;
+  username: string;
+  address: string;
+  lat: number;
+  long: number;
+}
+
 // {
 //     "collection": [
 //         {
