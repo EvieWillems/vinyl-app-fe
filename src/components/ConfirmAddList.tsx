@@ -2,8 +2,6 @@ import useConfirmAddList from "@/hooks/useConfirmAddList";
 import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
 import { router } from "expo-router";
-import { Popup } from "./Popup";
-import { VinylCard } from "./VinylCard";
 import {
     ActivityIndicator,
     Dimensions,
@@ -12,6 +10,8 @@ import {
     Text,
     View,
 } from "react-native";
+import { Popup } from "./Popup";
+import { VinylCard } from "./VinylCard";
 
 const { height } = Dimensions.get("screen");
 
@@ -49,14 +49,8 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
         ))}
       </ScrollView>
     );
-  } else if (listState.status === "error") {
-    console.log(listState.message);
-    return (
-      <View>
-        <Text>500: Unknown server error, please try again later</Text>
-      </View>
-    );
-  } else if (listState.status === "loading") {
+  }
+  else if (listState.status === "loading") {
     return (
       <View>
         <ActivityIndicator />

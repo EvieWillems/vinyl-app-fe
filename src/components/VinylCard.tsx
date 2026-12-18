@@ -6,7 +6,7 @@ interface VinylCardProps {
     artist: string,
     coverImage: string,
     title: string,
-    year: string,
+    year: number,
     format: string[];
     id: number;
 }

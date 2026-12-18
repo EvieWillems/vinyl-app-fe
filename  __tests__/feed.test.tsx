@@ -5,30 +5,36 @@ import { FeedItem } from "@/types/types";
 import { cleanup, render, screen } from "@testing-library/react-native";
 
 const mockFeed: FeedItem[] = [
-  {
-    id: 1,
-    user: "John",
-    date_added: "2026-12-17T09:00:00Z",
-    vinyl: {
-        id: 123,
-      artist: "Radiohead",
-      title: "OK Computer",
-      year: 1997,
-      cover_url: "https://example.com/cover1.jpg",
+    {
+        id: 1,
+        user: "John",
+        user_id: 1,
+        date_added: "2026-12-17T09:00:00Z",
+        vinyl: {
+            id: 123,
+            artist: "Radiohead",
+            title: "OK Computer",
+            year: 1997,
+            format:["test"],
+            cover_image:"https://example.com/cover1.jpg",
+            cover_url: "https://example.com/cover1.jpg",
+        },
     },
-  },
-  {
-    id: 2,
-    user: "Jane",
-    date_added: "2026-12-17T09:30:00Z",
-    vinyl: {
-        id: 999,
-      artist: "Pink Floyd",
-      title: "The Dark Side of the Moon",
-      year: 1973,
-      cover_url: "https://example.com/cover2.jpg",
+    {
+        id: 2,
+        user: "Jane",
+        user_id: 2,
+        date_added: "2026-12-17T09:30:00Z",
+        vinyl: {
+            id: 999,
+            artist: "Pink Floyd",
+            title: "The Dark Side of the Moon",
+            year: 1973,
+            format:["test"],
+            cover_image:"https://example.com/cover1.jpg",
+            cover_url: "https://example.com/cover2.jpg",
+        },
     },
-  },
 ];
 
 afterEach(() => {
@@ -38,11 +44,11 @@ afterEach(() => {
 
 describe("Feed Page", () => {
     test("renders loading screen", async () => {
-        let resolveFetch: (value: FeedItem[]) => void = () => {};
+        let resolveFetch: (value: FeedItem[]) => void = () => { };
 
         jest.spyOn(APIfetch, "default").mockImplementation(
             () => new Promise((resolve) => {
-            resolveFetch = resolve;
+                resolveFetch = resolve;
             })
         );
 
@@ -66,7 +72,7 @@ describe("Feed Page", () => {
     test("renders message when no records have been added", async () => {
 
         jest.spyOn(APIfetch, "default").mockResolvedValue([])
-        
+
         await render(<Tab />);
 
         expect(await screen.findByText("No posts to show")).toBeTruthy();
