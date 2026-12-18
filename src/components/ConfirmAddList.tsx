@@ -1,7 +1,7 @@
 import useConfirmAddList from "@/hooks/useConfirmAddList";
 import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
-import { router, Link } from "expo-router";
+import { router } from "expo-router";
 import { Popup } from "./Popup";
 import { VinylCard } from "./VinylCard";
 import {
@@ -11,7 +11,6 @@ import {
     StyleSheet,
     Text,
     View,
-    Pressable,
 } from "react-native";
 
 const { height } = Dimensions.get("screen");
@@ -46,15 +45,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
     return (
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem) => (
-          <Link
-            key={c.id}
-            href={{ pathname: "/records/[id]", params: { id: c.id } }}
-            asChild
-          >
-            <Pressable style={styles.item}>
-              <Text>{c.title}</Text>
-            </Pressable>
-          </Link>
+          <VinylCard key={c.id} artist={c.artist} title={c.title} year={c.year} coverImage={c.cover_image} format={c.format} id={c.id} />
         ))}
       </ScrollView>
     );
