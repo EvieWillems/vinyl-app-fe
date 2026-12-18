@@ -6,6 +6,7 @@ export default function Layout() {
     <UserProvider>
       <Stack>
         <Stack.Screen name="tabs" options={{ headerShown: false }} />
+        <Stack.Screen name="records/[id]" options={{ title: "Record" }} />
       </Stack>
     </UserProvider>
   );
