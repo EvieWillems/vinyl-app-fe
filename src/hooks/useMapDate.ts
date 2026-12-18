@@ -10,8 +10,6 @@ type MapDataStatus =
   | { status: "error"; message: string }
   | { status: "success"; content: { users: MapData[] } };
 
-
-
 export default function useMapData(userState: UserState) {
   const [mapDataState, setMapDataState] = useState<MapDataStatus>({
     status: "loading",
