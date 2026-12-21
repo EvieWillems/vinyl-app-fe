@@ -85,6 +85,7 @@ describe("Feed Page", () => {
       {
         id: 3,
         user: "Paul",
+        user_id: 3,
         date_added: "2026-12-17T09:30:00Z",
         vinyl: null,
       },
