@@ -1,56 +1,134 @@
-# Welcome to your Expo app 👋
+# Vinyl App (frontend)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile app for keeping track of your vinyl collection. Scan a record's barcode to find it, add it to your collection, browse other collectors on a map, and see what everyone is adding in the feed.
 
-## Get started
+Built with Expo and React Native.
 
-1. Install dependencies
+## Features
+
+- **Feed**: see records other users have added, and tap one to open that user's collection
+- **Scan a record**: point the camera at a barcode and pick the matching release
+- **Collection**: add records to your own collection and browse it
+- **Map**: see collectors near you, tap a pin to view their collection
+- **Record details**: cover, artist, country, year, genres and tracklist
+- **Accounts**: register and log in (the session token is stored securely on the device)
+
+## Tech stack
+
+- [Expo](https://expo.dev) (SDK 58) with [Expo Router](https://docs.expo.dev/router/introduction) (file-based routing)
+- React Native 0.88 and React 19, written in TypeScript
+- `expo-camera` for barcode scanning
+- `expo-secure-store` for the login token
+- `react-native-maps` for the map
+- `react-hook-form` for the login and register forms
+- Jest and React Native Testing Library for tests
+
+## Before you start
+
+You need:
+
+- [Node.js](https://nodejs.org) (current LTS) and npm
+- The **vinyl backend API** running and reachable from your phone or emulator. This app is only the frontend and does nothing without it.
+- One of:
+  - a phone with the [Expo Go](https://expo.dev/go) app, on the **same Wi-Fi network** as your computer
+  - an [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/) or [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
+
+> The barcode scanner needs a camera, so test scanning on a real phone.
+
+## Getting started
+
+1. Clone the repo and install dependencies:
 
    ```bash
+   git clone https://github.com/EvieWillems/vinyl-app-fe.git
+   cd vinyl-app-fe
    npm install
    ```
 
-2. Start the app
+2. Create your environment file:
 
    ```bash
-   npx expo start
+   cp .env.example .env
    ```
 
-In the output, you'll find options to open the app in a
+   On Windows PowerShell:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+3. Open `.env` and set the address of your backend:
 
-## Get a fresh project
+   ```
+   EXPO_PUBLIC_API_URL=http://YOUR_IP_ADDRESS:8000
+   ```
 
-When you're ready, run:
+   Which address to use depends on where the app runs:
 
-```bash
-npm run reset-project
+   | App runs on | Use |
+   |---|---|
+   | Real phone (Expo Go) | your computer's local IP, e.g. `http://192.168.1.20:8000` |
+   | Android emulator | `http://10.0.2.2:8000` |
+   | iOS simulator | `http://localhost:8000` |
+
+   `localhost` on a real phone points at the phone itself, not your computer, so use your computer's IP there. Find it with `ipconfig` (Windows) or `ifconfig` (macOS/Linux).
+
+4. Start the app:
+
+   ```bash
+   npm start
+   ```
+
+   Then scan the QR code with Expo Go (Android) or the Camera app (iOS), or press `a` / `i` in the terminal to open an emulator or simulator.
+
+> If you change `.env`, restart with `npx expo start -c` so the new value is picked up.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm start` | Start the Expo dev server |
+| `npm run android` | Start and open on an Android device or emulator |
+| `npm run ios` | Start and open on an iOS simulator |
+| `npm run web` | Start the web version (limited, see below) |
+| `npm test` | Run the Jest tests |
+| `npm run lint` | Lint the code |
+| `npx tsc --noEmit` | Type-check |
+
+## Project structure
+
+```
+src/
+├── app/               Screens and navigation (Expo Router, one file = one route)
+│   └── tabs/          Tab screens: feed, scanner, login, register, collection, map
+├── components/        Reusable UI (VinylCard, Scanner, Popup, Map, ...)
+├── hooks/             Data and state hooks (useRecordList, useLogin, ...)
+├── contexts/          React contexts (login, scanner)
+├── client/            API calls to the backend
+├── Authentication/    Token storage and decoding
+└── types/             Shared TypeScript types
+__tests__/             Tests
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Testing
 
-### Other setup steps
+```bash
+npm test
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Troubleshooting
 
-## Learn more
+- **"Network error, check your connection"**: the app can't reach the backend. Check that the backend is running, that `EXPO_PUBLIC_API_URL` uses your computer's IP (not `localhost`) on a real phone, and that phone and computer are on the same network. A firewall may need to allow the backend's port.
+- **Changes to `.env` have no effect**: restart with `npx expo start -c`.
+- **Expo Go says the project is incompatible**: the SDK version of the app and of Expo Go must match. Update Expo Go, or run `npx expo install --fix`.
+- **Camera doesn't open**: allow the camera permission when asked. Emulators have limited camera support, so use a real phone.
+- **Anything else odd**: `npx expo-doctor` checks dependencies and config.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Limitations
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Web is not fully supported. Secure token storage, the camera and the map are made for iOS and Android.
+- A custom Android build (not Expo Go) needs a Google Maps API key for the map.
 
-## Join the community
+## License
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+MIT
