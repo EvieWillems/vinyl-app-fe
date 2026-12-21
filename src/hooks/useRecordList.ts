@@ -1,7 +1,8 @@
 import { ApiError } from "@/client/client";
 import getRecordCollection from "@/client/getRecordCollection";
 import { RecordItemCollection } from "@/types/types";
-import { useEffect, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 
 type RecordListStatus =
   | { status: "loading" }
@@ -13,24 +14,26 @@ export default function useRecordList(userId: string) {
     status: "loading",
   });
 
-  useEffect(() => {
-    const loadUsersRecords = async (userId: string) => {
-      try {
-        console.log(userId);
-        const userRecordsResult = await getRecordCollection(userId);
-        console.log("sent");
-        setRecordListState({ status: "success", content: userRecordsResult });
-      } catch (err) {
-        if (err instanceof ApiError) {
-          setRecordListState({
-            status: "error",
-            message: err.message,
-          });
+  useFocusEffect(
+    useCallback(() => {
+      const loadUsersRecords = async (userId: string) => {
+        try {
+          console.log(userId);
+          const userRecordsResult = await getRecordCollection(userId);
+          console.log("sent");
+          setRecordListState({ status: "success", content: userRecordsResult });
+        } catch (err) {
+          if (err instanceof ApiError) {
+            setRecordListState({
+              status: "error",
+              message: err.message,
+            });
+          }
         }
-      }
-    };
-    loadUsersRecords(userId);
-  }, []);
+      };
+      loadUsersRecords(userId);
+    }, []),
+  );
 
   return recordListState;
 }
