@@ -67,7 +67,8 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
         ))}
       </ScrollView>
     );
-  } else if (listState.status === "loading") {
+  }
+  else if (listState.status === "loading") {
     return (
       <View>
         <ActivityIndicator />

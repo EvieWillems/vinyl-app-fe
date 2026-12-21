@@ -21,6 +21,7 @@ export interface RecordDetails extends RecordItem {
 export interface FeedItem {
   id: number;
   user: string;
+  user_id: number;
   date_added: string;
   vinyl: RecordItem | null;
 }
