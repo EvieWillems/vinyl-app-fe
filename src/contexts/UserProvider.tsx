@@ -1,10 +1,10 @@
-import { decodeToken } from "@/Authentication/decodeToken";
 import {
-  clearToken,
-  readToken,
-  writeToken,
+    clearToken,
+    readToken,
+    writeToken,
 } from "@/Authentication/TokenManger";
 import { ApiError } from "@/client/client";
+import getUserProfile from "@/client/getUserProfile";
 import postUserLogin from "@/client/postUserLogin";
 import postUserRegister from "@/client/postUserRegister";
 import { UserContext, type UserState } from "@/contexts/loginContext";
@@ -21,8 +21,11 @@ export function UserProvider({ children }: { children: ReactNode }) {
       }
 
       try {
-        const user = decodeToken(token);
-        setUserState({ status: "success", user: { id: Number(user) } });
+        const userInfo = await getUserProfile(token);
+        setUserState({
+          status: "success",
+          user: { id: Number(userInfo.user.user_id) },
+        });
       } catch (err) {
         clearToken();
         setUserState({ status: "error", message: "User not logged in" });
@@ -36,10 +39,13 @@ export function UserProvider({ children }: { children: ReactNode }) {
       console.log(response);
 
       const token = response.token;
-      const userId = decodeToken(token);
-      console.log(userId);
+      const userInfo = await getUserProfile(token);
+      console.log(userInfo);
       writeToken(token);
-      setUserState({ status: "success", user: { id: Number(userId) } });
+      setUserState({
+        status: "success",
+        user: { id: Number(userInfo.user.user_id) },
+      });
       console.log(userState);
       console.log(await readToken());
     } catch (err) {

@@ -4,8 +4,10 @@ export interface RecordItem {
   title: string;
   format: string[];
   year: number;
-  cover_image: string;
+  thumb_url: string;
   cover_url: string;
+  country: string;
+  genres: string[];
 }
 
 export interface Track {
