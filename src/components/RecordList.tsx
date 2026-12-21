@@ -1,13 +1,7 @@
 import useRecordList from "@/hooks/useRecordList";
 import { RecordItem } from "@/types/types";
-import {
-    Dimensions,
-    Image,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
-} from "react-native";
+import { Dimensions, ScrollView, StyleSheet, Text } from "react-native";
+import { VinylCard } from "./VinylCard";
 
 const { height } = Dimensions.get("screen");
 
@@ -25,16 +19,15 @@ export default function RecordList(props: { userId: string | undefined }) {
     return (
       <ScrollView style={styles.scrollView}>
         {recordListState.content.collection.map((record: RecordItem) => (
-          <View key={record.id}>
-            <Text>Title: {record.title}</Text>
-            <Text>Artist: {record.artist}</Text>
-            <Text>Year: {record.year}</Text>
-            <Text>Country: {record.country}</Text>
-            <Image
-              style={styles.thumb_url}
-              source={{ uri: record.thumb_url }}
-            />
-          </View>
+          <VinylCard
+            key={record.id}
+            artist={record.artist}
+            title={record.title}
+            year={record.year}
+            coverImage={record.thumb_url}
+            id={record.id}
+            format={record.format}
+          />
         ))}
       </ScrollView>
     );
