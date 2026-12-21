@@ -82,8 +82,6 @@ describe("Test ConfirmAddList", () => {
     const barcode = "";
     jest.spyOn(APIfetch, "default").mockReturnValue(mockRecordLookup(barcode));
     await render(<ConfirmAddList barcode={barcode} />);
-    expect(
-      screen.getByText("500: Unknown server error, please try again later"),
-    ).toBeTruthy();
+    expect(screen.getByText("Something went wrong")).toBeTruthy();
   });
 });
