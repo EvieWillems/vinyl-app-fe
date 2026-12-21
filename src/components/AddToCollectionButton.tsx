@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
 import { Popup } from "./Popup";
 
+
 export interface AddToCollectionButtonProps {
     recordId: number;
 }
@@ -43,7 +44,8 @@ export function AddToCollectionButton({ recordId }: AddToCollectionButtonProps) 
         popup.close();
         if (added) {
             setAdded(false);
-            router.replace("/tabs/recordTab");
+            router.dismissAll();
+            router.navigate("/tabs/recordTab");
         }
     }
 
