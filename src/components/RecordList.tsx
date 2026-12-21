@@ -1,13 +1,15 @@
 import useRecordList from "@/hooks/useRecordList";
 import { RecordItemCollection } from "@/types/types";
+import { Link } from "expo-router";
 import {
   Dimensions,
-  Image,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
+import { VinylCollectionCard } from "./RecordCollectionCard";
 
 const { height } = Dimensions.get("screen");
 
@@ -27,13 +29,14 @@ export default function RecordList(props: { userId: string | undefined }) {
         {recordListState.content.collection.map(
           (record: RecordItemCollection) => (
             <View key={record.record_id}>
-              <Text>Title: {record.title}</Text>
-              <Text>Artist: {record.artist}</Text>
-              <Text>Year: {record.year}</Text>
-              <Text>Country: {record.country}</Text>
-              <Image
-                style={styles.thumb_url}
-                source={{ uri: record.thumb_url }}
+              <VinylCollectionCard
+                key={record.record_id}
+                artist={record.artist}
+                title={record.title}
+                year={String(record.year)}
+                coverImage={record.thumb_url}
+                id={record.record_id}
+                genera={record.genres}
               />
             </View>
           ),
@@ -41,8 +44,17 @@ export default function RecordList(props: { userId: string | undefined }) {
       </ScrollView>
     );
   }
-  if (recordListState.status === "error") {
-    return <Text>{recordListState.message}</Text>;
+  if (recordListState.status === "error" && recordListState.code === 401) {
+    return (
+      <View>
+        <Text>{recordListState.message}</Text>;
+        <Link href="/tabs/userLoginTab" asChild>
+          <Pressable>
+            <Text>Back to Login</Text>
+          </Pressable>
+        </Link>
+      </View>
+    );
   }
 }
 
@@ -59,3 +71,12 @@ const styles = StyleSheet.create({
     width: 150,
   },
 });
+
+// <Text>Title: {record.title}</Text>
+// <Text>Artist: {record.artist}</Text>
+// <Text>Year: {record.year}</Text>
+// <Text>Country: {record.country}</Text>
+// <Image
+//   style={styles.thumb_url}
+//   source={{ uri: record.thumb_url }}
+// />
