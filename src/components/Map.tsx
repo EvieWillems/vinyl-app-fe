@@ -12,7 +12,7 @@ export default function Map() {
     if (userState.status === "success") {
       return (
         <MapView key="logged-in"
-          initialRegion={{
+          region={{
             latitude: mapDataState.content.users[0].lat,
             longitude: mapDataState.content.users[0].long,
             latitudeDelta: 0.04,
@@ -29,7 +29,7 @@ export default function Map() {
                                     })}
               key={user.id}
               coordinate={{ latitude: user.lat, longitude: user.long }}
-              pinColor={index === 0 ? "rgb(236, 181, 30)" : "rgb(58, 123, 207)"}
+              pinColor={index === 0 ? "public" in user ? "rgb(167, 154, 120)": "rgb(236, 181, 30)" : "rgb(58, 123, 207)"}
             >
               <Callout>
                 <Text>@{user.username}</Text>
