@@ -16,6 +16,8 @@ export interface Track {
 
 export interface RecordDetails extends RecordItem {
   tracklist: Track[];
+  genres: string[];
+  country: string;
 }
 
 export interface FeedItem {
