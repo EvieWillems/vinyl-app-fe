@@ -36,7 +36,6 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
   }
 
   if (listState.status === "success") {
-    console.log(listState.content);
     if (listState.content.records.length === 0) {
       return (
         <View>
@@ -46,8 +45,9 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
     }
     return (
       <ScrollView style={styles.scrollView}>
-        {listState.content.records.map((c: RecordItem, index) => (
-          <Pressable key={c.id}
+        {listState.content.records.map((c: RecordItem) => (
+          <Pressable
+            key={c.id}
             onPress={() =>
               router.push({ pathname: "/records/[id]", params: { id: c.id } })
             }
@@ -65,8 +65,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
         ))}
       </ScrollView>
     );
-  }
-  else if (listState.status === "loading") {
+  } else if (listState.status === "loading") {
     return (
       <View>
         <ActivityIndicator />

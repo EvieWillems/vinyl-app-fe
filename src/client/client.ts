@@ -1,5 +1,5 @@
 export interface FetchArgs {
-  method?: "POST" | "GET" | "DELETE";
+  method?: "POST" | "GET" | "DELETE" | "PATCH";
   headers: { "Content-Type": "application/json" } | { Authorization: string };
   body?: string;
 }
@@ -43,6 +43,27 @@ export async function apiPost<T>(
 
   const response = await fetch(apiUrl + path, {
     method: "POST",
+    headers,
+    body: JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    throw new ApiError("problem connecting to API", response.status);
+  }
+
+  return (await response.json()) as T;
+}
+
+export async function apiPatch<T>(
+    path: string,
+  body?: unknown,
+  args?: FetchArgs,
+): Promise<T> {
+  const headers = new Headers(args?.headers);
+  headers.set("Content-Type", "application/json");
+
+  const response = await fetch(apiUrl + path, {
+    method: "PATCH",
     headers,
     body: JSON.stringify(body),
   });

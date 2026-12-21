@@ -16,6 +16,8 @@ export interface Track {
 
 export interface RecordDetails extends RecordItem {
   tracklist: Track[];
+  genres: string[];
+  country: string;
 }
 
 export interface FeedItem {
@@ -51,6 +53,7 @@ export interface UserProfileItem {
   user_id: number;
   username: string;
   email: string;
+  is_public: boolean;
 }
 
 export interface MapData {
@@ -59,6 +62,7 @@ export interface MapData {
   address: string;
   lat: number;
   long: number;
+  public? : boolean
 }
 
 // {
