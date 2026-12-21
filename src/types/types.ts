@@ -8,6 +8,16 @@ export interface RecordItem {
   cover_url: string;
 }
 
+export interface Track {
+  position: string;
+  title: string;
+  duration: string | null;
+}
+
+export interface RecordDetails extends RecordItem {
+  tracklist: Track[];
+}
+
 export interface FeedItem {
   id: number;
   user: string;
