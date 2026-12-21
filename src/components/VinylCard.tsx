@@ -7,7 +7,7 @@ interface VinylCardProps {
   coverImage: string;
   title: string;
   year: number;
-  format: string[];
+  format?: string[];
   id: number;
   button?: boolean;
 }
@@ -43,13 +43,14 @@ export function VinylCard({
         </Text>
         <Text style={styles.year}>{year}</Text>
         <View style={styles.labels}>
-          {format.map((label) => {
-            return (
-              <Text key={label} style={styles.label}>
-                {label}
-              </Text>
-            );
-          })}
+          {format &&
+            format.map((label) => {
+              return (
+                <Text key={label} style={styles.label}>
+                  {label}
+                </Text>
+              );
+            })}
         </View>
         {button && <AddToCollectionButton key={id} recordId={id} />}
       </View>
