@@ -10,7 +10,7 @@ export default function Map() {
   if (mapDataState.status === "success") {
     if (userState.status === "success") {
       return (
-        <MapView
+        <MapView key="logged-in"
           initialRegion={{
             latitude: mapDataState.content.users[0].lat,
             longitude: mapDataState.content.users[0].long,
@@ -21,27 +21,15 @@ export default function Map() {
           zoomEnabled={true}
           style={{ flex: 1 }}
         >
-          <Marker
-            coordinate={{
-              latitude: mapDataState.content.users[0].lat,
-              longitude: mapDataState.content.users[0].long,
-            }}
-            pinColor="rgb(236, 181, 30)"
-          >
-            <Callout>
-              <Text>@{mapDataState.content.users[0].username}</Text>
-              <Text>You</Text>
-            </Callout>
-          </Marker>
-
-          {mapDataState.content.users.slice(1).map((user) => (
+          {mapDataState.content.users.map((user, index) => (
             <Marker
               key={user.id}
               coordinate={{ latitude: user.lat, longitude: user.long }}
-              pinColor="rgb(58, 123, 207)"
+              pinColor={index === 0 ? "rgb(236, 181, 30)" : "rgb(58, 123, 207)"}
             >
               <Callout>
                 <Text>@{user.username}</Text>
+                <Text>{index === 0 ? "You" : "See their collection"}</Text>
               </Callout>
             </Marker>
           ))}
@@ -50,7 +38,7 @@ export default function Map() {
     }
     if (userState.status === "anonymous") {
       return (
-        <MapView
+        <MapView key="logged-out"
           initialRegion={{
             latitude: 51.4779,
             longitude: -0.0015,
