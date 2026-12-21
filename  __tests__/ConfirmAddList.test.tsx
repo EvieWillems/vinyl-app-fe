@@ -12,8 +12,8 @@ const mockRecordData = {
       title: "record 1",
       format: ["Vinyl"],
       year: 1990,
-      cover_image: "cover1.jpg",
       cover_url: "https://example.com/cover1.jpg",
+      thumb_url: "https://example.com/thumb1.jpg",
     },
     {
       id: 2,
@@ -21,8 +21,8 @@ const mockRecordData = {
       title: "record 2",
       format: ["Vinyl"],
       year: 1995,
-      cover_image: "cover2.jpg",
       cover_url: "https://example.com/cover2.jpg",
+      thumb_url: "https://example.com/thumb2.jpg",
     },
     {
       id: 3,
@@ -30,8 +30,8 @@ const mockRecordData = {
       title: "record 3",
       format: ["CD"],
       year: 2000,
-      cover_image: "cover3.jpg",
       cover_url: "https://example.com/cover3.jpg",
+      thumb_url: "https://example.com/thumb3.jpg",
     },
   ],
 };
