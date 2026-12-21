@@ -3,12 +3,13 @@ import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
 import { router } from "expo-router";
 import {
-    ActivityIndicator,
-    Dimensions,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  Dimensions,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 import { Popup } from "./Popup";
 import { VinylCard } from "./VinylCard";
@@ -21,17 +22,20 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
   }
 
   const listState = useConfirmAddList(props.barcode);
-  const popup = usePopup()
+  const popup = usePopup();
 
   if (listState.status === "error") {
     return (
       <Popup
-        content={{ title: "Something went wrong", message: listState.message, tone: "error" }}
+        content={{
+          title: "Something went wrong",
+          message: listState.message,
+          tone: "error",
+        }}
         onClose={() => router.push("/tabs/scannerTab")}
       />
     );
   }
-
 
   if (listState.status === "success") {
     console.log(listState.content);
@@ -45,7 +49,21 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
     return (
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem) => (
-          <VinylCard key={c.id} artist={c.artist} title={c.title} year={c.year} coverImage={c.cover_image} format={c.format} id={c.id} />
+          <Pressable
+            onPress={() =>
+              router.push({ pathname: "/records/[id]", params: { id: c.id } })
+            }
+          >
+            <VinylCard
+              key={c.id}
+              artist={c.artist}
+              title={c.title}
+              year={String(c.year)}
+              coverImage={c.cover_image}
+              format={c.format}
+              id={c.id}
+            />
+          </Pressable>
         ))}
       </ScrollView>
     );
@@ -60,8 +78,6 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
   }
   return null;
 }
-
-
 
 const styles = StyleSheet.create({
   scrollView: {
