@@ -1,5 +1,6 @@
 import useUserProfile from "@/hooks/useUserProfile";
 import { Text, View } from "react-native";
+import PrivacyToggle from "./PrivacyToggle";
 
 export default function UserProfile() {
   const userProfileState = useUserProfile();
@@ -13,6 +14,7 @@ export default function UserProfile() {
       <View>
         <Text>Username: {userProfileState.content.user.username}</Text>
         <Text>Email: {userProfileState.content.user.email}</Text>
+        <PrivacyToggle initialValue={userProfileState.content.user.is_public}/>
       </View>
     );
   }
