@@ -3,13 +3,13 @@ import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
 import { router } from "expo-router";
 import {
-  ActivityIndicator,
-  Dimensions,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    ActivityIndicator,
+    Dimensions,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 import { Popup } from "./Popup";
 import { VinylCard } from "./VinylCard";
@@ -59,7 +59,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
               artist={c.artist}
               title={c.title}
               year={c.year}
-              coverImage={c.cover_image}
+              coverImage={c.cover_url}
               format={c.format}
               id={c.id}
             />
