@@ -71,12 +71,3 @@ const styles = StyleSheet.create({
     width: 150,
   },
 });
-
-// <Text>Title: {record.title}</Text>
-// <Text>Artist: {record.artist}</Text>
-// <Text>Year: {record.year}</Text>
-// <Text>Country: {record.country}</Text>
-// <Image
-//   style={styles.thumb_url}
-//   source={{ uri: record.thumb_url }}
-// />
