@@ -1,10 +1,10 @@
-import UserLogin from "@/components/UserLogin";
+import UserLoginAndRegister from "@/components/UserLoginAndRegister";
 import { View } from "react-native";
 
 export default function LoginTab() {
   return (
     <View>
-      <UserLogin />
+      <UserLoginAndRegister />
     </View>
   );
 }

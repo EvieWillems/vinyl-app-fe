@@ -1,6 +1,7 @@
 import { ApiError } from "@/client/client";
 import * as APIfetch from "@/client/getRecordsFromBarcode";
 import ConfirmAddList from "@/components/ConfirmAddList";
+import { UserProvider } from "@/contexts/UserProvider";
 import { RecordItem } from "@/types/types";
 import { render, screen } from "@testing-library/react-native";
 
@@ -52,7 +53,11 @@ describe("Test ConfirmAddList", () => {
   test("test ConfirmAddList renders list of record titles", async () => {
     const barcode = "1234";
     jest.spyOn(APIfetch, "default").mockReturnValue(mockRecordLookup(barcode));
-    await render(<ConfirmAddList barcode={barcode} />);
+    await render(
+      <UserProvider>
+        <ConfirmAddList barcode={barcode} />
+      </UserProvider>
+    );
     expect(screen.getByText("record 1")).toBeTruthy();
     expect(screen.getByText("record 2")).toBeTruthy();
     expect(screen.getByText("record 3")).toBeTruthy();

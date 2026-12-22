@@ -1,12 +1,14 @@
 import useRecordList from "@/hooks/useRecordList";
 import { RecordItem } from "@/types/types";
+import { Link } from "expo-router";
 import {
-  Dimensions,
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    Dimensions,
+    Image,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 
 const { height } = Dimensions.get("screen");
@@ -39,7 +41,16 @@ export default function RecordList(props: { userId: string | undefined }) {
     );
   }
   if (recordListState.status === "error") {
-    return <Text>{recordListState.message}</Text>;
+    return (
+      <View>
+        <Text>{recordListState.message}</Text>;
+        <Link href="/tabs/userLoginTab" asChild>
+          <Pressable>
+            <Text>Back to Login</Text>
+          </Pressable>
+        </Link>
+      </View>
+    );
   }
 }
 
