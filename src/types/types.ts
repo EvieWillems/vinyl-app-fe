@@ -6,7 +6,7 @@ export interface RecordItem {
   format: string[];
   year: number | null;
   country: string;
-  cover_url: string;
+  cover_image: string;
   thumb_url: string;
 }
 

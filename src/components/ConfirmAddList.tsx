@@ -2,13 +2,13 @@ import useConfirmAddList from "@/hooks/useConfirmAddList";
 import { RecordItem } from "@/types/types";
 import { router } from "expo-router";
 import {
-  ActivityIndicator,
-  Dimensions,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    ActivityIndicator,
+    Dimensions,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 import { Popup } from "./Popup";
 import { VinylCard } from "./VinylCard";
@@ -47,19 +47,22 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem, index) => (
           <Pressable
-            key={c.id}
+            key={c.record_id}
             onPress={() =>
-              router.push({ pathname: "/records/[id]", params: { id: c.id } })
+              router.push({
+                pathname: "/records/[id]",
+                params: { id: c.record_id },
+              })
             }
           >
             <VinylCard
-              key={c.id + index}
+              key={c.record_id + index}
               artist={c.artist}
               title={c.title}
               year={c.year}
-              coverImage={c.cover_url}
+              coverImage={c.cover_image}
               format={c.format}
-              id={c.id}
+              id={c.record_id}
             />
           </Pressable>
         ))}
