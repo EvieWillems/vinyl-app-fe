@@ -25,7 +25,7 @@ export default function RecordList(props: { userId: string | undefined }) {
     return (
       <ScrollView style={styles.scrollView}>
         {recordListState.content.collection.map((record: RecordItem) => (
-            <Pressable key={record.id}
+            <Pressable key={record.record_id}
                           onPress={() => router.push({
                             pathname: "/records/[id]",
                             params: { id: record.record_id },
@@ -36,7 +36,7 @@ export default function RecordList(props: { userId: string | undefined }) {
               <Text>Country: {record.country}</Text>
               <Image
                 style={styles.thumb_url}
-                source={{ uri: record.thumb_url }}
+                source={{ uri: record.cover_url }}
               />
             </Pressable>
         ))}

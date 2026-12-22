@@ -1,5 +1,5 @@
 export interface RecordItem {
-  id: number;
+  record_id: number;
   artist: string;
   title: string;
   genres: string[];
