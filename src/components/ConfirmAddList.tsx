@@ -1,5 +1,4 @@
 import useConfirmAddList from "@/hooks/useConfirmAddList";
-import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
 import { router } from "expo-router";
 import {
@@ -22,7 +21,6 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
   }
 
   const listState = useConfirmAddList(props.barcode);
-  const popup = usePopup();
 
   if (listState.status === "error") {
     return (
@@ -32,7 +30,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
           message: listState.message,
           tone: "error",
         }}
-        onClose={() => router.push("/tabs/scannerTab")}
+        onClose={() => router.dismissAll()}
       />
     );
   }
@@ -47,7 +45,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
     }
     return (
       <ScrollView style={styles.scrollView}>
-        {listState.content.records.map((c: RecordItem) => (
+        {listState.content.records.map((c: RecordItem, index) => (
           <Pressable
             key={c.id}
             onPress={() =>
@@ -55,7 +53,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
             }
           >
             <VinylCard
-              key={c.id}
+              key={c.id + index}
               artist={c.artist}
               title={c.title}
               year={c.year}
