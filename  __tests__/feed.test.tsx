@@ -16,8 +16,8 @@ const mockFeed: FeedItem[] = [
       title: "OK Computer",
       year: 1997,
       format: ["test"],
-      cover_image: "https://example.com/cover1.jpg",
       cover_url: "https://example.com/cover1.jpg",
+      thumb_url: "https://example.com/thumb1.jpg",
     },
   },
   {
@@ -31,8 +31,8 @@ const mockFeed: FeedItem[] = [
       title: "The Dark Side of the Moon",
       year: 1973,
       format: ["test"],
-      cover_image: "https://example.com/cover1.jpg",
       cover_url: "https://example.com/cover2.jpg",
+      thumb_url: "https://example.com/thumb2.jpg",
     },
   },
 ];
