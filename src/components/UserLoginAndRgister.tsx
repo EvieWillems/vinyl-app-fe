@@ -6,7 +6,7 @@ import UserRegistration from "./UserRegistration";
 
 export default function UserLoginAndReister() {
   const [isRegistered, setIsRegistered] = useState(true);
-  const { userState, logOut } = useLogin();
+  const { userState } = useLogin();
 
   const handleClick = () => {
     if (!isRegistered) {
@@ -16,28 +16,12 @@ export default function UserLoginAndReister() {
     }
   };
 
-  const logout = () => {
-    logOut();
-    console.log(userState);
-  };
-
-  if (userState.status === "success") {
-    return (
-      <View>
-        <Text>Already Logged In</Text>
-        <Pressable onPress={logout}>
-          <Text>Logout</Text>
-        </Pressable>
-      </View>
-    );
-  }
-
   if (!isRegistered) {
     return (
       <View>
         <UserRegistration />
         <Pressable onPress={handleClick}>
-          <Text>Sign In</Text>
+          {userState.status !== "success" ? <Text>Sign In</Text> : ""}
         </Pressable>
       </View>
     );
@@ -47,7 +31,7 @@ export default function UserLoginAndReister() {
     <View>
       <UserLogin />
       <Pressable onPress={handleClick}>
-        <Text>Register</Text>
+        {userState.status !== "success" ? <Text>Register</Text> : ""}
       </Pressable>
     </View>
   );

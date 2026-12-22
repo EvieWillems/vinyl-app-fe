@@ -1,6 +1,8 @@
 import { useLogin } from "@/hooks/useLogin";
+import { Checkbox } from "expo-checkbox";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 type RegisterForm = {
   name: string;
@@ -12,6 +14,7 @@ type RegisterForm = {
 
 export default function UserRegistration() {
   const { userRegister, userState } = useLogin();
+  const [isChecked, setIsChecked] = useState(false);
 
   const {
     control,
@@ -29,8 +32,13 @@ export default function UserRegistration() {
       data.username,
       data.password,
       data.address,
+      isChecked,
     );
   };
+
+  if (userState.status === "success") {
+    return <Text>Registration was successful</Text>;
+  }
 
   return (
     <View>
@@ -50,6 +58,7 @@ export default function UserRegistration() {
         )}
       />
       {errors.name && <Text>Field can not be empty</Text>}
+
       <Text>Email</Text>
       <Controller
         control={control}
@@ -120,6 +129,14 @@ export default function UserRegistration() {
         )}
       />
       {errors.address && <Text>Field can not be empty</Text>}
+      <View>
+        <Checkbox
+          style={styles.checkbox}
+          value={isChecked}
+          onValueChange={setIsChecked}
+          color={isChecked ? "#4630EB" : undefined}
+        />
+      </View>
 
       <Pressable onPress={() => handleSubmit(onSubmit)()}>
         <Text>Register as a User</Text>
@@ -129,3 +146,14 @@ export default function UserRegistration() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  section: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  checkbox: {
+    margin: 8,
+  },
+});
