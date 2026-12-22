@@ -4,17 +4,16 @@ import useRecordList from "@/hooks/useRecordList";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { router } from "expo-router";
 
-
 jest.mock("expo-router", () => ({
-    router: { push: jest.fn() },
+  router: { push: jest.fn() },
 }));
 
 jest.mock("@/hooks/useRecordList", () => ({
-    __esModule: true,
-    default: jest.fn(),
+  __esModule: true,
+  default: jest.fn(),
 }));
 
-const mockUseCollection = jest.mocked(useRecordList)
+const mockUseCollection = jest.mocked(useRecordList);
 
 const feedItem = {
     id: 1,
@@ -28,7 +27,7 @@ const feedItem = {
         format:
             ["LP", "Album", "Picture Disc"],
         year: 2025,
-        cover_image: "test",
+        thumb_url: "test",
         cover_url: "test",
     }
 }
@@ -38,13 +37,22 @@ const collectionItem = {
     record_id: 35348080,
     artist: "Various",
     title: "K-Pop Demon Hunters (Soundtrack From The Netflix Film)",
+    format: ["LP", "Album", "Picture Disc"],
     year: 2025,
-    country: "Europe",
-    genres: ["Pop"],
     cover_url: "test",
     thumb_url: "test",
+  },
+};
 
-}
+const collectionItem = {
+  id: 35348080,
+  artist: "Various",
+  title: "K-Pop Demon Hunters (Soundtrack From The Netflix Film)",
+  format: ["test"],
+  year: 2025,
+  cover_url: "test",
+  thumb_url: "test",
+};
 
 describe("Tests for the user collection being opened from the feed", () => {
     beforeEach(() => jest.clearAllMocks());
@@ -57,6 +65,7 @@ describe("Tests for the user collection being opened from the feed", () => {
             params: { userId: 1, username: "test user" },
         });
     });
+  });
 
     test("shows the correct collection", async () => {
         mockUseCollection.mockReturnValue({ status: "success", content: { collection: [collectionItem] } });
@@ -64,4 +73,6 @@ describe("Tests for the user collection being opened from the feed", () => {
 
         expect(screen.getByText("Title: K-Pop Demon Hunters (Soundtrack From The Netflix Film)")).toBeTruthy()
     });
-})
+    await render(<RecordList userId={"1"} />);
+  });
+});

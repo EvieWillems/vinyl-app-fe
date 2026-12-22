@@ -7,7 +7,7 @@ export interface RecordItem {
   year: number | null;
   country: string;
   cover_url: string;
-  thumbnail: string;
+  thumb_url: string;
 }
 
 export interface Track {
@@ -65,7 +65,7 @@ export interface MapData {
   address: string;
   lat: number;
   long: number;
-  public? : boolean
+  public?: boolean;
 }
 
 // {
