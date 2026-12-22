@@ -1,8 +1,6 @@
 import { useLogin } from "@/hooks/useLogin";
-import { Checkbox } from "expo-checkbox";
-import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 
 type RegisterForm = {
   name: string;
@@ -13,8 +11,7 @@ type RegisterForm = {
 };
 
 export default function UserRegistration() {
-  const { userRegister, userState } = useLogin();
-  const [isChecked, setIsChecked] = useState(false);
+  const { userRegister } = useLogin();
 
   const {
     control,
@@ -26,19 +23,14 @@ export default function UserRegistration() {
 
   const onSubmit = (data: RegisterForm) => {
     console.log(data);
-    userRegister(
+    const registeredUser = userRegister(
       data.name,
       data.email,
       data.username,
       data.password,
       data.address,
-      isChecked,
     );
   };
-
-  if (userState.status === "success") {
-    return <Text>Registration was successful</Text>;
-  }
 
   return (
     <View>
@@ -57,8 +49,6 @@ export default function UserRegistration() {
           />
         )}
       />
-      {errors.name && <Text>Field can not be empty</Text>}
-
       <Text>Email</Text>
       <Controller
         control={control}
@@ -94,7 +84,6 @@ export default function UserRegistration() {
           />
         )}
       />
-      {errors.username && <Text>Field can not be empty</Text>}
 
       <Text>Password</Text>
       <Controller
@@ -111,7 +100,6 @@ export default function UserRegistration() {
           />
         )}
       />
-      {errors.password && <Text>Field can not be empty</Text>}
 
       <Text>Address</Text>
       <Controller
@@ -128,33 +116,10 @@ export default function UserRegistration() {
           />
         )}
       />
-      {errors.address && <Text>Field can not be empty</Text>}
-      <Text>Set profile to Public</Text>
-      <View style={styles.section}>
-        <Checkbox
-          style={styles.checkbox}
-          value={isChecked}
-          onValueChange={setIsChecked}
-          color={isChecked ? "#4630EB" : undefined}
-        />
-      </View>
 
       <Pressable onPress={() => handleSubmit(onSubmit)()}>
         <Text>Register as a User</Text>
       </Pressable>
-
-      <Text>{userState.status === "error" ? userState.message : ""}</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  section: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-
-  checkbox: {
-    margin: 8,
-  },
-});

@@ -17,7 +17,6 @@ export interface userContextValue {
     username: string,
     password: string,
     address: string,
-    is_public: boolean,
   ) => Promise<void>;
 }
 

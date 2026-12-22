@@ -1,30 +1,20 @@
 import addUserCollection from "@/client/AddUserCollection";
 import { ApiError } from "@/client/client";
 import { AddToCollectionButton } from "@/components/AddToCollectionButton";
-import { UserProvider } from "@/contexts/UserProvider";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 
 jest.mock("../src/client/AddUserCollection.ts");
-jest.mock("expo-router", () => ({ useRouter: () => ({ push: jest.fn(), replace: jest.fn() }) }))
+jest.mock("expo-router", () => ({ useRouter: () => ({ replace: jest.fn() }) }))
 const mockAdd = addUserCollection as jest.Mock;
 
 describe("addToCollectionButton", () => {
     test("renders the button", async () => {
-
-        await render(
-            <UserProvider >
-                <AddToCollectionButton recordId={1} />
-            </UserProvider>
-        )
+        await render(<AddToCollectionButton recordId={1} />)
         expect(screen.getAllByText("Add")).toBeTruthy();
     })
     test("sends the request with the record id", async () => {
         mockAdd.mockResolvedValue({ record: {} });
-        await render(
-            <UserProvider >
-                <AddToCollectionButton recordId={42} />
-            </UserProvider>
-        );
+        await render(<AddToCollectionButton recordId={42} />);
 
         await fireEvent.press(screen.getByText("Add"));
 
@@ -35,11 +25,7 @@ describe("addToCollectionButton", () => {
 
     test("shows an error popup on 409", async () => {
         mockAdd.mockRejectedValue(new ApiError("x", 409));
-        await render(
-            <UserProvider>
-                <AddToCollectionButton recordId={42} />
-            </UserProvider>
-        );
+        await render(<AddToCollectionButton recordId={42} />);
 
         await fireEvent.press(screen.getByText("Add"));
 

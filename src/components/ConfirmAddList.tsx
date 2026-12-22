@@ -1,14 +1,15 @@
 import useConfirmAddList from "@/hooks/useConfirmAddList";
+import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
 import { router } from "expo-router";
 import {
-  ActivityIndicator,
-  Dimensions,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    ActivityIndicator,
+    Dimensions,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 import { Popup } from "./Popup";
 import { VinylCard } from "./VinylCard";
@@ -21,6 +22,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
   }
 
   const listState = useConfirmAddList(props.barcode);
+  const popup = usePopup();
 
   if (listState.status === "error") {
     return (
@@ -30,7 +32,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
           message: listState.message,
           tone: "error",
         }}
-        onClose={() => router.dismissAll()}
+        onClose={() => router.push("/tabs/scannerTab")}
       />
     );
   }
@@ -45,7 +47,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
     }
     return (
       <ScrollView style={styles.scrollView}>
-        {listState.content.records.map((c: RecordItem, index) => (
+        {listState.content.records.map((c: RecordItem) => (
           <Pressable
             key={c.id}
             onPress={() =>
@@ -53,13 +55,14 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
             }
           >
             <VinylCard
-              key={c.id + index}
+              key={c.id}
               artist={c.artist}
               title={c.title}
               year={c.year}
-              coverImage={c.cover_url}
+              coverImage={c.cover_image}
               format={c.format}
               id={c.id}
+              button={true}
             />
           </Pressable>
         ))}

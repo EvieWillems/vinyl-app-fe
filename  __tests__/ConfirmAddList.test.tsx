@@ -1,7 +1,6 @@
 import { ApiError } from "@/client/client";
 import * as APIfetch from "@/client/getRecordsFromBarcode";
 import ConfirmAddList from "@/components/ConfirmAddList";
-import { UserProvider } from "@/contexts/UserProvider";
 import { RecordItem } from "@/types/types";
 import { render, screen } from "@testing-library/react-native";
 
@@ -13,8 +12,8 @@ const mockRecordData = {
       title: "record 1",
       format: ["Vinyl"],
       year: 1990,
+      cover_image: "cover1.jpg",
       cover_url: "https://example.com/cover1.jpg",
-      thumb_url: "https://example.com/thumb1.jpg",
     },
     {
       id: 2,
@@ -22,8 +21,8 @@ const mockRecordData = {
       title: "record 2",
       format: ["Vinyl"],
       year: 1995,
+      cover_image: "cover2.jpg",
       cover_url: "https://example.com/cover2.jpg",
-      thumb_url: "https://example.com/thumb2.jpg",
     },
     {
       id: 3,
@@ -31,8 +30,8 @@ const mockRecordData = {
       title: "record 3",
       format: ["CD"],
       year: 2000,
+      cover_image: "cover3.jpg",
       cover_url: "https://example.com/cover3.jpg",
-      thumb_url: "https://example.com/thumb3.jpg",
     },
   ],
 };
@@ -53,11 +52,7 @@ describe("Test ConfirmAddList", () => {
   test("test ConfirmAddList renders list of record titles", async () => {
     const barcode = "1234";
     jest.spyOn(APIfetch, "default").mockReturnValue(mockRecordLookup(barcode));
-    await render(
-      <UserProvider>
-        <ConfirmAddList barcode={barcode} />
-      </UserProvider>
-    );
+    await render(<ConfirmAddList barcode={barcode} />);
     expect(screen.getByText("record 1")).toBeTruthy();
     expect(screen.getByText("record 2")).toBeTruthy();
     expect(screen.getByText("record 3")).toBeTruthy();

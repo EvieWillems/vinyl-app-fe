@@ -1,26 +1,21 @@
 import RecordList from "@/components/RecordList";
 import UserProfile from "@/components/UserProfile";
 import { useLogin } from "@/hooks/useLogin";
-import { Link } from "expo-router";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 export default function recordTab() {
   const { userState } = useLogin();
 
-  if (userState.status !== "success") {
+  if (userState.status === "success") {
+    const userId = String(userState.user.id);
+
     return (
-      <Link href="/tabs/userLoginTab" asChild>
-        <Pressable>
-          <Text>Login Required</Text>
-        </Pressable>
-      </Link>
+      <View>
+        <UserProfile />
+        <RecordList userId={userId} />
+      </View>
     );
   }
 
-  return (
-    <View>
-      <UserProfile />
-      <RecordList userId={String(userState.user.id)} />
-    </View>
-  );
+  return <Text>You must be logged</Text>;
 }
