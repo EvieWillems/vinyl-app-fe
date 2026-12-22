@@ -1,3 +1,4 @@
+import { useLogin } from "@/hooks/useLogin";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import UserLogin from "./UserLogin";
@@ -5,6 +6,7 @@ import UserRegistration from "./UserRegistration";
 
 export default function UserLoginAndRegister() {
   const [isRegistered, setIsRegistered] = useState(true);
+  const { userState } = useLogin();
 
   const handleClick = () => {
     if (!isRegistered) {
@@ -19,7 +21,7 @@ export default function UserLoginAndRegister() {
       <View>
         <UserRegistration />
         <Pressable onPress={handleClick}>
-          <Text>Sign In</Text>
+          {userState.status !== "success" ? <Text>Sign In</Text> : ""}
         </Pressable>
       </View>
     );
@@ -29,7 +31,7 @@ export default function UserLoginAndRegister() {
     <View>
       <UserLogin />
       <Pressable onPress={handleClick}>
-        <Text>Register</Text>
+        {userState.status !== "success" ? <Text>Register</Text> : ""}
       </Pressable>
     </View>
   );

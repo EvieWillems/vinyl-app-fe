@@ -61,6 +61,9 @@ export default function UserLogin() {
           />
         )}
       />
+
+      {errors.email && <Text>A Vaild Email is Required</Text>}
+
       <Text>Password</Text>
       <Controller
         control={control}
@@ -75,10 +78,13 @@ export default function UserLogin() {
           />
         )}
       />
+      {errors.password && <Text>Field can not be empty</Text>}
 
       <Pressable onPress={() => handleSubmit(onLogin)()}>
         <Text>Login</Text>
       </Pressable>
+
+      <Text>{userState.status === "error" ? userState.message : ""}</Text>
     </View>
   );
 }
