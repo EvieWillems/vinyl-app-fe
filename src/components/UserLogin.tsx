@@ -1,4 +1,5 @@
 import { useLogin } from "@/hooks/useLogin";
+import { styles } from "@/styles/authStyles";
 import { Controller, useForm } from "react-hook-form";
 import { Pressable, Text, TextInput, View } from "react-native";
 
@@ -31,60 +32,63 @@ export default function UserLogin() {
     console.log(userState);
   };
 
-  if (userState.status === "success") {
+    if (userState.status === "success") {
     return (
-      <View>
-        <Text>Already Logged In</Text>
-        <Pressable onPress={logout}>
-          <Text>Logout</Text>
+      <View style={styles.content}>
+        <Text style={styles.message}>Already Logged In</Text>
+        <Pressable style={styles.button} onPress={logout}>
+          <Text style={styles.buttonText}>Logout</Text>
         </Pressable>
       </View>
     );
   }
 
   return (
-    <View>
-      <Text>Email</Text>
-      <Controller
-        control={control}
-        rules={{
-          required: true,
-          pattern: { value: /^\S+@\S+$/i, message: "must be a vaild email" },
-        }}
-        name="email"
-        render={({ field: { onChange, onBlur, value } }) => (
-          <TextInput
-            style={{ borderWidth: 1, marginBottom: 10 }}
-            onBlur={onBlur}
-            onChangeText={onChange}
-            value={value}
-          />
-        )}
-      />
+    <View style={styles.content}>
+      <View style={styles.field}>
+        <Text style={styles.label}>Email</Text>
+        <Controller
+          control={control}
+          rules={{
+            required: true,
+            pattern: { value: /^\S+@\S+$/i, message: "must be a vaild email" },
+          }}
+          name="email"
+          render={({ field: { onChange, onBlur, value } }) => (
+            <TextInput
+              style={styles.input}
+              onBlur={onBlur}
+              onChangeText={onChange}
+              value={value}
+            />
+          )}
+        />
+      </View>
 
-      {errors.email && <Text>A Vaild Email is Required</Text>}
+      <View style={styles.field}>
+        <Text style={styles.label}>Password</Text>
+        <Controller
+          control={control}
+          name="password"
+          rules={{ required: true }}
+          render={({ field: { onChange, onBlur, value } }) => (
+            <TextInput
+              style={styles.input}
+              secureTextEntry
+              autoCapitalize="none"
+              autoCorrect={false}
+              textContentType="password"
+              onBlur={onBlur}
+              onChangeText={onChange}
+              value={value}
+            />
+          )}
+        />
+      </View>
 
-      <Text>Password</Text>
-      <Controller
-        control={control}
-        name="password"
-        rules={{ required: true }}
-        render={({ field: { onChange, onBlur, value } }) => (
-          <TextInput
-            style={{ borderWidth: 1, marginBottom: 10 }}
-            onBlur={onBlur}
-            onChangeText={onChange}
-            value={value}
-          />
-        )}
-      />
-      {errors.password && <Text>Field can not be empty</Text>}
-
-      <Pressable onPress={() => handleSubmit(onLogin)()}>
-        <Text>Login</Text>
+      <Pressable style={styles.button} onPress={() => handleSubmit(onLogin)()}>
+        <Text style={styles.buttonText}>Login</Text>
       </Pressable>
-
-      <Text>{userState.status === "error" ? userState.message : ""}</Text>
     </View>
   );
 }

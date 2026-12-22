@@ -1,4 +1,5 @@
 import { useLogin } from "@/hooks/useLogin";
+import { styles } from "@/styles/authStyles";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import UserLogin from "./UserLogin";
@@ -20,9 +21,13 @@ export default function UserLoginAndRegister() {
     return (
       <View>
         <UserRegistration />
-        <Pressable onPress={handleClick}>
-          {userState.status !== "success" ? <Text>Sign In</Text> : ""}
-        </Pressable>
+        {userState.status !== "success" && (
+          <View style={styles.footer}>
+            <Pressable style={[styles.button, { backgroundColor: "#000" }]} onPress={handleClick}>
+              <Text style={styles.buttonText}>Sign In</Text>
+            </Pressable>
+          </View>
+        )}
       </View>
     );
   }
@@ -30,9 +35,13 @@ export default function UserLoginAndRegister() {
   return (
     <View>
       <UserLogin />
-      <Pressable onPress={handleClick}>
-        {userState.status !== "success" ? <Text>Register</Text> : ""}
-      </Pressable>
+      {userState.status !== "success" && (
+        <View style={styles.footer}>
+          <Pressable style={[styles.button, { backgroundColor: "#000" }]} onPress={handleClick}>
+            <Text style={styles.buttonText}>Register</Text>
+          </Pressable>
+        </View>
+      )}
     </View>
   );
 }
