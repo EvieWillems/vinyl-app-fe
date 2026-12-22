@@ -129,7 +129,8 @@ export default function UserRegistration() {
         )}
       />
       {errors.address && <Text>Field can not be empty</Text>}
-      <View>
+      <Text>Set profile to Public</Text>
+      <View style={styles.section}>
         <Checkbox
           style={styles.checkbox}
           value={isChecked}
