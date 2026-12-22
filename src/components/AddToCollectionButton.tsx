@@ -54,7 +54,7 @@ export function AddToCollectionButton({
             router.navigate("/tabs/recordTab");
         }
     }
-  }
+  
 
   return (
     <>
