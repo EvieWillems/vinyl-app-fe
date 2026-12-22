@@ -150,11 +150,6 @@ __tests__/             Tests
 - **Camera doesn't open**: tap "grant permission" on the Scan Record tab and allow camera access. Emulators have limited camera support, so use a real phone.
 - **Anything else odd**: `npx expo-doctor` checks dependencies and config.
 
-## Limitations
-
-- Web is not fully supported. Secure token storage, the camera and the map are made for iOS and Android.
-- A custom Android build (not Expo Go) needs a Google Maps API key for the map.
-- The backend address is plain `http://`. That works in Expo Go and development builds, but a standalone build may block it unless you enable cleartext traffic or serve the backend over HTTPS.
 
 ## License
 
