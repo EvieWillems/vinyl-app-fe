@@ -114,7 +114,6 @@ The seed data includes ready-made users. Their emails and passwords are in the b
 | `npm run ios` | Start and open on an iOS simulator |
 | `npm run web` | Start the web version (limited, see below) |
 | `npm test` | Run the Jest tests |
-| `npm run lint` | Lint the code (ESLint isn't set up yet, so the first run will offer to set it up) |
 | `npx tsc --noEmit` | Type-check |
 
 ## Project structure
