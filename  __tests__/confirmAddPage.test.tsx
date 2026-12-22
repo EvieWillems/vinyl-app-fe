@@ -1,4 +1,5 @@
 import ConfirmAddList from "@/components/ConfirmAddList";
+import { UserProvider } from "@/contexts/UserProvider";
 import useConfirmAddList from "@/hooks/useConfirmAddList";
 import { render, screen } from "@testing-library/react-native";
 
@@ -14,17 +15,21 @@ jest.mock("expo-router", () => {
 
 const mockHook = useConfirmAddList as jest.Mock;
 
-test("renders the records when the lookup succeeds",async () => {
+test("renders the records when the lookup succeeds", async () => {
     mockHook.mockReturnValue({
         status: "success",
         content: {
             records: [
-                { id: 1, artist: "Artist", title: "Album", year: "1975", cover_image: "", format: ["Vinyl","Limited Edition"] },
+                { id: 1, artist: "Artist", title: "Album", year: "1975", cover_image: "", format: ["Vinyl", "Limited Edition"] },
             ],
         },
     });
 
-    await render(<ConfirmAddList barcode="5024545894011" />);
+    await render(
+        <UserProvider >
+            <ConfirmAddList barcode="5024545894011" />
+        </UserProvider>
+    );
 
     expect(mockHook).toHaveBeenCalledWith("5024545894011");
     expect(screen.getByText("Album")).toBeTruthy();

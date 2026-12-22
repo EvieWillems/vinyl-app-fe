@@ -1,5 +1,6 @@
 import { useLogin } from "@/hooks/useLogin";
 import useMapData from "@/hooks/useMapDate";
+import { router } from "expo-router";
 import { Text } from "react-native";
 import MapView, { Callout, Marker } from "react-native-maps";
 
@@ -11,7 +12,7 @@ export default function Map() {
     if (userState.status === "success") {
       return (
         <MapView key="logged-in"
-          initialRegion={{
+          region={{
             latitude: mapDataState.content.users[0].lat,
             longitude: mapDataState.content.users[0].long,
             latitudeDelta: 0.04,
@@ -22,10 +23,13 @@ export default function Map() {
           style={{ flex: 1 }}
         >
           {mapDataState.content.users.map((user, index) => (
-            <Marker
+            <Marker onCalloutPress={() => router.push({
+                                          pathname: "/userCollection",
+                                          params: { userId: user.id, username: user.username },
+                                    })}
               key={user.id}
               coordinate={{ latitude: user.lat, longitude: user.long }}
-              pinColor={index === 0 ? "rgb(236, 181, 30)" : "rgb(58, 123, 207)"}
+              pinColor={index === 0 ? "public" in user ? "rgb(167, 154, 120)": "rgb(236, 181, 30)" : "rgb(58, 123, 207)"}
             >
               <Callout>
                 <Text>@{user.username}</Text>
@@ -50,7 +54,10 @@ export default function Map() {
           style={{ flex: 1 }}
         >
           {mapDataState.content.users.map((user) => (
-            <Marker
+            <Marker onCalloutPress={() => router.push({
+                                          pathname: "/userCollection",
+                                          params: { userId: user.id, username: user.username },
+                                    })}
               key={user.id}
               coordinate={{ latitude: user.lat, longitude: user.long }}
               pinColor="rgb(58, 123, 207)"

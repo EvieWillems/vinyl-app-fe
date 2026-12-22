@@ -4,7 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import UserLogin from "./UserLogin";
 import UserRegistration from "./UserRegistration";
 
-export default function UserLoginAndReister() {
+export default function UserLoginAndRegister() {
   const [isRegistered, setIsRegistered] = useState(true);
   const { userState } = useLogin();
 
