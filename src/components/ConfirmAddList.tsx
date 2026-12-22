@@ -59,9 +59,10 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
               artist={c.artist}
               title={c.title}
               year={c.year}
-              coverImage={c.cover_url}
+              coverImage={c.cover_image}
               format={c.format}
               id={c.id}
+              button={true}
             />
           </Pressable>
         ))}

@@ -2,8 +2,12 @@ export interface RecordItem {
   id: number;
   artist: string;
   title: string;
+  genres: string[];
   format: string[];
   year: number;
+  thumb: string;
+  cover_image: string;
+  country: string;
   cover_url: string;
   thumb_url: string;
 }
