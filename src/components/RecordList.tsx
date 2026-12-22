@@ -1,14 +1,14 @@
 import useRecordList from "@/hooks/useRecordList";
 import { RecordItem } from "@/types/types";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import {
-    Dimensions,
-    Image,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Dimensions,
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 const { height } = Dimensions.get("screen");
 
