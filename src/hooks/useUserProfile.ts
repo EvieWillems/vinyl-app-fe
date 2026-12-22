@@ -1,17 +1,19 @@
 import { readToken } from "@/Authentication/TokenManger";
+import { ApiError } from "@/client/client";
 import getUserProfile from "@/client/getUserProfile";
 import { UserProfileItem } from "@/types/types";
 import { useEffect, useState } from "react";
 
 type UserProfileStatus =
   | { status: "loading" }
-  | { status: "error"; message: string }
+  | { status: "error"; message: string; code: number }
   | { status: "success"; content: { user: UserProfileItem } };
 
 export default function useUserProfile() {
   const [userProfileState, setUserProfileState] = useState<UserProfileStatus>({
     status: "loading",
   });
+  const [reloadCount, setReloadCount] = useState(0);
 
   useEffect(() => {
     const loadUserProfile = async () => {
@@ -24,19 +26,29 @@ export default function useUserProfile() {
         setUserProfileState({ status: "success", content: userProfile });
       } catch (err) {
         if (err instanceof Error) {
-          setUserProfileState({ status: "error", message: err.message });
+          setUserProfileState({
+            status: "error",
+            message: "login is required",
+            code: 401,
+          });
+        } else if (err instanceof ApiError && err.status === 401) {
+          setUserProfileState({
+            status: "error",
+            message: "Session has expired",
+            code: 401,
+          });
+        } else {
+          setUserProfileState({
+            status: "error",
+            message: "could not connect",
+            code: 500,
+          });
         }
       }
     };
     loadUserProfile();
-  }, []);
-  return userProfileState;
-}
+  }, [reloadCount]);
 
-// }{
-//   "user": {
-//     "user_id": 1,
-//     "username": "johndoe",
-//     "email": "johndoe123@fakemail.com"
-//   }
-// }
+  const refetch = () => setReloadCount((count) => count + 1);
+  return { userProfileState, refetch };
+}
