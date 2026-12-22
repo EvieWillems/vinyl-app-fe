@@ -102,7 +102,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
       } else {
         setUserState({
           status: "error",
-          message: "error connected to the api",
+          message: "error connecting to the api",
         });
       }
     }
