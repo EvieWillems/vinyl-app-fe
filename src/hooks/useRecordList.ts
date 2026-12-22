@@ -31,12 +31,12 @@ export default function useRecordList(userId: string) {
           if (err instanceof ApiError && err.status === 404) {
             setRecordListState({
               status: "error",
-              message: "404: Could Not locate our collection",
+              message: "404: Could not locate your collection",
             });
           } else if (err instanceof ApiError && err.status === 401) {
             setRecordListState({
               status: "error",
-              message: "401: Your Session Has Expired. Login is Required",
+              message: "401: Session expired, please log in again",
             });
           } else if (err instanceof ApiError) {
             setRecordListState({
