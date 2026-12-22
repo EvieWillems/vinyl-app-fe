@@ -1,19 +1,20 @@
 import useRecord from "@/hooks/useRecord";
 import { Stack, useLocalSearchParams } from "expo-router";
 import {
-    ActivityIndicator,
-    Image,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
 export default function RecordPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const recordState = useRecord(id);
 
-  if (recordState.status === "loading") return <ActivityIndicator />;
+  if (recordState.status === "loading")
+    return <ActivityIndicator testID="record-loading" />;
   if (recordState.status === "error") return <Text>{recordState.message}</Text>;
 
   const { record } = recordState;
