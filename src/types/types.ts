@@ -2,10 +2,12 @@ export interface RecordItem {
   id: number;
   artist: string;
   title: string;
+  genres: string[];
   format: string[];
-  year: number;
-  cover_image: string;
+  year: number | null;
+  country: string;
   cover_url: string;
+  thumbnail: string;
 }
 
 export interface Track {
@@ -23,7 +25,7 @@ export interface FeedItem {
   user: string;
   user_id: number;
   date_added: string;
-  vinyl: RecordItem | null;
+  vinyl: RecordItemCollection | null;
 }
 
 export interface RecordItemCollection {

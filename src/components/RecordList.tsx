@@ -1,12 +1,13 @@
 import useRecordList from "@/hooks/useRecordList";
 import { RecordItemCollection } from "@/types/types";
+import { Link } from "expo-router";
 import {
   Dimensions,
   Image,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
-  View,
 } from "react-native";
 
 const { height } = Dimensions.get("screen");
@@ -26,16 +27,25 @@ export default function RecordList(props: { userId: string | undefined }) {
       <ScrollView style={styles.scrollView}>
         {recordListState.content.collection.map(
           (record: RecordItemCollection) => (
-            <View key={record.record_id}>
-              <Text>Title: {record.title}</Text>
-              <Text>Artist: {record.artist}</Text>
-              <Text>Year: {record.year}</Text>
-              <Text>Country: {record.country}</Text>
-              <Image
-                style={styles.thumb_url}
-                source={{ uri: record.thumb_url }}
-              />
-            </View>
+            <Link
+              key={record.record_id}
+              href={{
+                pathname: "/records/[id]",
+                params: { id: record.record_id },
+              }}
+              asChild
+            >
+              <Pressable>
+                <Text>Title: {record.title}</Text>
+                <Text>Artist: {record.artist}</Text>
+                <Text>Year: {record.year}</Text>
+                <Text>Country: {record.country}</Text>
+                <Image
+                  style={styles.thumb_url}
+                  source={{ uri: record.thumb_url }}
+                />
+              </Pressable>
+            </Link>
           ),
         )}
       </ScrollView>
