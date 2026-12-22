@@ -61,8 +61,8 @@ describe("Feed Page", () => {
 
         await render(<Tab />);
 
-        expect(await screen.findByText("John")).toBeTruthy();
-        expect(await screen.findByText("Jane")).toBeTruthy();
+        expect(await screen.findByText("John just added:")).toBeTruthy();
+        expect(await screen.findByText("Jane just added:")).toBeTruthy();
         expect(await screen.findByText("Radiohead, OK Computer")).toBeTruthy();
         expect(await screen.findByText("Pink Floyd, The Dark Side of the Moon")).toBeTruthy();
     });
@@ -91,7 +91,7 @@ describe("Feed Page", () => {
 
         await render(<Tab />);
 
-        expect(await screen.findByText("Paul")).toBeTruthy();
+        expect(await screen.findByText("Paul just added:")).toBeTruthy();
         expect(await screen.findByText("Post failed to load")).toBeTruthy();
 
     });
