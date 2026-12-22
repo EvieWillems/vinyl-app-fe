@@ -4,26 +4,28 @@ export interface RecordItem {
   title: string;
   format: string[];
   year: number;
-  cover_image: string;
   cover_url: string;
+  thumb_url: string;
+}
+
+export interface Track {
+  position: string;
+  title: string;
+  duration: string | null;
+}
+
+export interface RecordDetails extends RecordItem {
+  tracklist: Track[];
+  genres: string[];
+  country: string;
 }
 
 export interface FeedItem {
   id: number;
   user: string;
+  user_id: number;
   date_added: string;
   vinyl: RecordItem | null;
-}
-
-export interface RecordItemCollection {
-  record_id: number;
-  artist: string;
-  title: string;
-  year: number;
-  country: string;
-  genres: string[];
-  cover_url: string;
-  thumb_url: string;
 }
 
 export interface User {
@@ -40,6 +42,7 @@ export interface UserProfileItem {
   user_id: number;
   username: string;
   email: string;
+  is_public: boolean;
 }
 
 export interface MapData {
@@ -48,6 +51,7 @@ export interface MapData {
   address: string;
   lat: number;
   long: number;
+  public?: boolean;
 }
 
 // {

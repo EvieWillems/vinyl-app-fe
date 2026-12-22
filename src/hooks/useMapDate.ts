@@ -3,7 +3,8 @@ import { ApiError } from "@/client/client";
 import getMapData from "@/client/getMapData";
 import { UserState } from "@/contexts/loginContext";
 import { MapData } from "@/types/types";
-import { useEffect, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 
 type MapDataStatus =
   | { status: "loading" }
@@ -15,7 +16,8 @@ export default function useMapData(userState: UserState) {
     status: "loading",
   });
 
-  useEffect(() => {
+  useFocusEffect(
+    useCallback(() => {
     const loadMapData = async () => {
       try {
         const token = await readToken();
@@ -28,6 +30,7 @@ export default function useMapData(userState: UserState) {
       }
     };
     loadMapData();
-  }, [userState]);
-  return mapDataState;
+    }, [userState])
+  )
+  return mapDataState
 }

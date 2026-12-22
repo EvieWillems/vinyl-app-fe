@@ -1,15 +1,15 @@
 import useRecordList from "@/hooks/useRecordList";
-import { RecordItemCollection } from "@/types/types";
+import { RecordItem } from "@/types/types";
 import { Link } from "expo-router";
 import {
-  Dimensions,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    Dimensions,
+    Image,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
-import { VinylCollectionCard } from "./RecordCollectionCard";
 
 const { height } = Dimensions.get("screen");
 
@@ -26,25 +26,21 @@ export default function RecordList(props: { userId: string | undefined }) {
   if (recordListState.status === "success") {
     return (
       <ScrollView style={styles.scrollView}>
-        {recordListState.content.collection.map(
-          (record: RecordItemCollection) => (
-            <View key={record.record_id}>
-              <VinylCollectionCard
-                key={record.record_id}
-                artist={record.artist}
-                title={record.title}
-                year={String(record.year)}
-                coverImage={record.thumb_url}
-                id={record.record_id}
-                genera={record.genres}
-              />
-            </View>
-          ),
-        )}
+        {recordListState.content.collection.map((record: RecordItem) => (
+          <View key={record.id}>
+            <Text>Title: {record.title}</Text>
+            <Text>Artist: {record.artist}</Text>
+            <Text>Year: {record.year}</Text>
+            <Image
+              style={styles.thumb_url}
+              source={{ uri: record.thumb_url }}
+            />
+          </View>
+        ))}
       </ScrollView>
     );
   }
-  if (recordListState.status === "error" && recordListState.code === 401) {
+  if (recordListState.status === "error") {
     return (
       <View>
         <Text>{recordListState.message}</Text>;

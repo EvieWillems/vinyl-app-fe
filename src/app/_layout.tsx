@@ -1,4 +1,4 @@
-import { UserProvider } from "@/components/UserProvider";
+import { UserProvider } from "@/contexts/UserProvider";
 import { Stack } from "expo-router";
 
 export default function Layout() {
@@ -6,6 +6,10 @@ export default function Layout() {
     <UserProvider>
       <Stack>
         <Stack.Screen name="tabs" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="userCollection"
+          options={{ title: "User collection" }}
+        />
       </Stack>
     </UserProvider>
   );
