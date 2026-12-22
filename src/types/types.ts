@@ -4,8 +4,8 @@ export interface RecordItem {
   title: string;
   format: string[];
   year: number;
-  thumb_url: string;
-  cover_url: string;
+  thumb: string;
+  cover_image: string;
   country: string;
   genres: string[];
 }
@@ -64,7 +64,7 @@ export interface MapData {
   address: string;
   lat: number;
   long: number;
-  public? : boolean
+  public?: boolean;
 }
 
 // {

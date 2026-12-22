@@ -24,7 +24,7 @@ export default function RecordList(props: { userId: string | undefined }) {
             artist={record.artist}
             title={record.title}
             year={record.year}
-            coverImage={record.thumb_url}
+            coverImage={record.cover_image}
             id={record.id}
             format={record.format}
           />
