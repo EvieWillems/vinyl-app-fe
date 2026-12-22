@@ -11,12 +11,11 @@ const mockFeed: FeedItem[] = [
         user_id: 1,
         date_added: "2026-12-17T09:00:00Z",
         vinyl: {
-            id: 123,
+           record_id: 123,
             artist: "Radiohead",
             title: "OK Computer",
             year: 1997,
             format:["test"],
-            cover_image:"https://example.com/cover1.jpg",
             cover_url: "https://example.com/cover1.jpg",
         },
     },
@@ -26,12 +25,11 @@ const mockFeed: FeedItem[] = [
         user_id: 2,
         date_added: "2026-12-17T09:30:00Z",
         vinyl: {
-            id: 999,
+            record_id: 999,
             artist: "Pink Floyd",
             title: "The Dark Side of the Moon",
             year: 1973,
             format:["test"],
-            cover_image:"https://example.com/cover1.jpg",
             cover_url: "https://example.com/cover2.jpg",
         },
     },
@@ -85,6 +83,7 @@ describe("Feed Page", () => {
             {
                 id: 3,
                 user: "Paul",
+                user_id: 3,
                 date_added: "2026-12-17T09:30:00Z",
                 vinyl: null
             }
@@ -103,12 +102,14 @@ describe("Feed Page", () => {
             {
                 id: 1,
                 user: "John",
+                user_id: 2,
                 date_added: "2026-12-17T09:30:00Z",
                 vinyl: null
             },
             {
                 id: 2,
                 user: "Jane",
+                user_id: 4,
                 date_added: "2026-12-17T09:30:00Z",
                 vinyl: null
             }

@@ -22,7 +22,7 @@ const feedItem = {
     user_id: 1,
     date_added: "2099-12-16T14:30:00+00:00",
     vinyl: {
-        id: 35348080,
+        record_id: 35348080,
         artist: "Various",
         title: "K-Pop Demon Hunters (Soundtrack From The Netflix Film)",
         format:
@@ -50,7 +50,7 @@ describe("Tests for the user collection being opened from the feed", () => {
     beforeEach(() => jest.clearAllMocks());
     test("opens the user's collection when tapped", async () => {
         await render(<FeedCard {...feedItem} />);
-        fireEvent.press(screen.getByText(/K-Pop/));
+        fireEvent.press(screen.getByText(/test user/));
 
         expect(router.push).toHaveBeenCalledWith({
             pathname: "/userCollection",
@@ -61,5 +61,7 @@ describe("Tests for the user collection being opened from the feed", () => {
     test("shows the correct collection", async () => {
         mockUseCollection.mockReturnValue({ status: "success", content: { collection: [collectionItem] } });
         await render(<RecordList userId={"1"} />)
+
+        expect(screen.getByText("Title: K-Pop Demon Hunters (Soundtrack From The Netflix Film)")).toBeTruthy()
     });
 })

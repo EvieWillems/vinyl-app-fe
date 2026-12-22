@@ -33,10 +33,11 @@ export interface RecordItemCollection {
   artist: string;
   title: string;
   year: number;
-  country: string;
-  genres: string[];
+  country?: string;
+  format?: string[];
+  genres?: string[];
   cover_url: string;
-  thumb_url: string;
+  thumb_url?: string;
 }
 
 export interface User {
