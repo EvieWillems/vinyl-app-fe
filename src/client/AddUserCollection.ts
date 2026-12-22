@@ -21,7 +21,7 @@ export default async function addUserCollection(recordId: number) {
   const token = await readToken();
   return apiPost<AddUserCollectionResponse>(
     "/api/me/collection",
-    { record_id: recordId },
+    { id: recordId },
     token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
   );
 }
