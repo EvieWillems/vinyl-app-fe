@@ -43,8 +43,26 @@ export function UserProvider({ children }: { children: ReactNode }) {
       console.log(userState);
       console.log(await readToken());
     } catch (err) {
-      if (err instanceof ApiError) {
-        setUserState({ status: "error", message: err.message });
+      if (err instanceof ApiError && err.status === 400) {
+        setUserState({
+          status: "error",
+          message: "Both email and password required",
+        });
+      } else if (err instanceof ApiError && err.status === 401) {
+        setUserState({
+          status: "error",
+          message: "Could not find email or password is incorrect",
+        });
+      } else if (err instanceof ApiError && err.status === 401) {
+        setUserState({
+          status: "error",
+          message: "Either email or password is incorrect",
+        });
+      } else {
+        setUserState({
+          status: "error",
+          message: "Problem connecting to server",
+        });
       }
     }
   };
@@ -68,8 +86,14 @@ export function UserProvider({ children }: { children: ReactNode }) {
       console.log(response);
       userLogin(email, password);
     } catch (err) {
-      if (err instanceof ApiError) {
-        setUserState({ status: "error", message: err.message });
+      if (err instanceof ApiError && err.status === 400) {
+        setUserState({ status: "error", message: "Missing Field" });
+      }
+      if (err instanceof ApiError && err.status === 409) {
+        setUserState({
+          status: "error",
+          message: "Email or Username already in use",
+        });
       }
     }
   };

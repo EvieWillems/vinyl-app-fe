@@ -11,7 +11,7 @@ type RegisterForm = {
 };
 
 export default function UserRegistration() {
-  const { userRegister } = useLogin();
+  const { userRegister, userState } = useLogin();
 
   const {
     control,
@@ -23,7 +23,7 @@ export default function UserRegistration() {
 
   const onSubmit = (data: RegisterForm) => {
     console.log(data);
-    const registeredUser = userRegister(
+    userRegister(
       data.name,
       data.email,
       data.username,
@@ -49,6 +49,7 @@ export default function UserRegistration() {
           />
         )}
       />
+      {errors.name && <Text>Field can not be empty</Text>}
       <Text>Email</Text>
       <Controller
         control={control}
@@ -84,6 +85,7 @@ export default function UserRegistration() {
           />
         )}
       />
+      {errors.username && <Text>Field can not be empty</Text>}
 
       <Text>Password</Text>
       <Controller
@@ -100,6 +102,7 @@ export default function UserRegistration() {
           />
         )}
       />
+      {errors.password && <Text>Field can not be empty</Text>}
 
       <Text>Address</Text>
       <Controller
@@ -116,10 +119,13 @@ export default function UserRegistration() {
           />
         )}
       />
+      {errors.address && <Text>Field can not be empty</Text>}
 
       <Pressable onPress={() => handleSubmit(onSubmit)()}>
         <Text>Register as a User</Text>
       </Pressable>
+
+      <Text>{userState.status === "error" ? userState.message : ""}</Text>
     </View>
   );
 }
