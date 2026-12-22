@@ -3,13 +3,13 @@ import { usePopup } from "@/hooks/usePopup";
 import { RecordItem } from "@/types/types";
 import { router } from "expo-router";
 import {
-  ActivityIndicator,
-  Dimensions,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    ActivityIndicator,
+    Dimensions,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 import { Popup } from "./Popup";
 import { VinylCard } from "./VinylCard";
@@ -38,7 +38,6 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
   }
 
   if (listState.status === "success") {
-    console.log(listState.content);
     if (listState.content.records.length === 0) {
       return (
         <View>
@@ -50,6 +49,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem) => (
           <Pressable
+            key={c.id}
             onPress={() =>
               router.push({ pathname: "/records/[id]", params: { id: c.id } })
             }
@@ -58,8 +58,8 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
               key={c.id}
               artist={c.artist}
               title={c.title}
-              year={String(c.year)}
-              coverImage={c.cover_image}
+              year={c.year}
+              coverImage={c.cover_url}
               format={c.format}
               id={c.id}
             />
@@ -67,8 +67,7 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
         ))}
       </ScrollView>
     );
-  }
-  else if (listState.status === "loading") {
+  } else if (listState.status === "loading") {
     return (
       <View>
         <ActivityIndicator />
