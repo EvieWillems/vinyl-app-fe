@@ -47,22 +47,23 @@ export default function ConfirmAddList(props: { barcode: string | undefined }) {
       <ScrollView style={styles.scrollView}>
         {listState.content.records.map((c: RecordItem, index) => (
           <Pressable
-            key={c.record_id}
+            key={c.id}
             onPress={() =>
               router.push({
                 pathname: "/records/[id]",
-                params: { id: c.record_id },
+                params: { id: c.id },
               })
             }
           >
             <VinylCard
-              key={c.record_id + index}
+              key={c.id + index}
               artist={c.artist}
               title={c.title}
               year={c.year}
               coverImage={c.cover_image}
               format={c.format}
-              id={c.record_id}
+              id={c.id}
+              button={true}
             />
           </Pressable>
         ))}

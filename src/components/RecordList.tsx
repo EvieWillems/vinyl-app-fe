@@ -1,15 +1,15 @@
 import useRecordList from "@/hooks/useRecordList";
 import { RecordItem } from "@/types/types";
-import { Link, router } from "expo-router";
+import { Link } from "expo-router";
 import {
-  Dimensions,
-  Image,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    Dimensions,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
+import { VinylCard } from "./VinylCard";
 const { height } = Dimensions.get("screen");
 
 export default function RecordList(props: { userId: string | undefined }) {
@@ -25,21 +25,16 @@ export default function RecordList(props: { userId: string | undefined }) {
   if (recordListState.status === "success") {
     return (
       <ScrollView style={styles.scrollView}>
-        {recordListState.content.collection.map((record: RecordItem) => (
-            <Pressable key={record.record_id}
-                          onPress={() => router.push({
-                            pathname: "/records/[id]",
-                            params: { id: record.record_id },
-                          })}>
-              <Text>Title: {record.title}</Text>
-              <Text>Artist: {record.artist}</Text>
-              <Text>Year: {record.year}</Text>
-              <Text>Country: {record.country}</Text>
-              <Image
-                style={styles.thumb_url}
-                source={{ uri: record.cover_url }}
-              />
-            </Pressable>
+        {recordListState.content.collection.map((c: RecordItem) => (
+          <VinylCard
+            key={c.id}
+            artist={c.artist}
+            title={c.title}
+            year={c.year}
+            coverImage={c.cover_image}
+            format={c.format}
+            id={c.id}
+          />
         ))}
       </ScrollView>
     );

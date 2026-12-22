@@ -21,7 +21,7 @@ export default function RecordPage() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Stack.Screen options={{ title: record.title }} />
-      <Image source={{ uri: record.cover_url }} style={styles.image} />
+      <Image source={{ uri: record.cover_image }} style={styles.image} />
       <Text style={styles.boldText}>{record.title}</Text>
       <Text style={styles.boldText}>{record.artist}</Text>
       <Text>
