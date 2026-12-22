@@ -7,8 +7,9 @@ interface VinylCardProps {
   coverImage: string;
   title: string;
   year?: number | null;
-  format: string[];
+  format?: string[];
   id: number;
+  button?: boolean;
 }
 
 const blurhash =
@@ -21,6 +22,7 @@ export function VinylCard({
   year,
   format,
   id,
+  button,
 }: VinylCardProps) {
   console.log(format);
   return (
@@ -40,16 +42,18 @@ export function VinylCard({
           {artist}
         </Text>
         <Text style={styles.year}>{year}</Text>
-        <View style={styles.labels}>
-          {format.map((label) => {
-            return (
-              <Text key={label} style={styles.label}>
-                {label}
-              </Text>
-            );
-          })}
-        </View>
-        <AddToCollectionButton key={id} recordId={id} />
+        {format && (
+          <View style={styles.labels}>
+            {format.map((label) => {
+              return (
+                <Text key={label} style={styles.label}>
+                  {label}
+                </Text>
+              );
+            })}
+          </View>
+        )}
+        {button && <AddToCollectionButton key={id} recordId={id} />}
       </View>
     </View>
   );
