@@ -1,13 +1,13 @@
 export interface RecordItem {
-  id: number;
+  record_id: number;
   artist: string;
   title: string;
-  format: string[];
-  year: number;
-  thumb: string;
-  cover_image: string;
-  country: string;
   genres: string[];
+  format: string[];
+  year: number | null;
+  country: string;
+  cover_url: string;
+  thumb_url: string;
 }
 
 export interface Track {
@@ -27,7 +27,7 @@ export interface FeedItem {
   user: string;
   user_id: number;
   date_added: string;
-  vinyl: RecordItem | null;
+  vinyl: RecordItemCollection | null;
 }
 
 export interface RecordItemCollection {
@@ -35,10 +35,11 @@ export interface RecordItemCollection {
   artist: string;
   title: string;
   year: number;
-  country: string;
-  genres: string[];
+  country?: string;
+  format?: string[];
+  genres?: string[];
   cover_url: string;
-  thumb_url: string;
+  thumb_url?: string;
 }
 
 export interface User {
